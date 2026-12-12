@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Thí Nghiệm Ảo Vật Lý THCS (Khối 6-9) — Chuẩn GDPT 2018 & PhET Interactive</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-color, #7c3aed);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    .canvas-grid-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.32) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.32) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .presentation-mode #sidebar-panel,
+    .presentation-mode #pedagogy-panel,
+    .presentation-mode #header-subtitle {
+      display: none !important;
+    }
+    .presentation-mode #workspace-grid {
+      grid-template-columns: 1fr !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-violet-100 selection:text-violet-900">
+
+  <!-- THANH HEADER TRÊN CÙNG -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-[1640px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Logo & Tiêu đề -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50" title="Danh sách thí nghiệm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-blue-600 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-slate-900 text-sm sm:text-base lg:text-lg tracking-tight leading-tight">Phòng Thí Nghiệm Ảo Vật Lý THCS (Khối 6, 7, 8, 9)</h1>
+            <span class="hidden xl:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200">GDPT 2018 & PhET Interactive</span>
+          </div>
+          <p id="header-subtitle" class="text-xs text-slate-500 hidden sm:block">26 Chuyên đề mô phỏng trực quan • Phối màu sư phạm theo Khối lớp</p>
+        </div>
+      </div>
+
+      <!-- Bộ lọc nhanh theo Khối & Ô tìm kiếm trên Header -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200" id="header-grade-tabs">
+          <button data-grade="all" class="grade-tab active px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-2xs transition">Tất cả (26)</button>
+          <button data-grade="6" class="grade-tab px-2.5 py-1 text-xs font-bold rounded-lg text-emerald-700 hover:bg-emerald-50 transition">Khối 6</button>
+          <button data-grade="7" class="grade-tab px-2.5 py-1 text-xs font-bold rounded-lg text-blue-700 hover:bg-blue-50 transition">Khối 7</button>
+          <button data-grade="8" class="grade-tab px-2.5 py-1 text-xs font-bold rounded-lg text-amber-700 hover:bg-amber-50 transition">Khối 8</button>
+          <button data-grade="9" class="grade-tab px-2.5 py-1 text-xs font-bold rounded-lg text-violet-700 hover:bg-violet-50 transition">Khối 9</button>
+        </div>
+
+        <div class="relative hidden sm:block w-48 lg:w-60">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="header-search-input" placeholder="Tìm thấu kính, cầu vồng, chuông..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+
+        <button id="btn-sound-toggle" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 flex items-center gap-1.5 transition" title="Bật/Tắt Âm thanh">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden xl:inline" id="sound-label">Âm thanh</span>
+        </button>
+
+        <button id="btn-presentation" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 flex items-center gap-1.5 transition" title="Trình chiếu toàn màn hình">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          <span class="hidden md:inline" id="presentation-label">Trình chiếu</span>
+        </button>
+
+        <button id="btn-download-html" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 flex items-center gap-1.5 shadow-xs transition" title="Tải mã nguồn tệp index.html">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Tải index.html (GitHub)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KHUNG NỘI DUNG CHÍNH -->
+  <div class="flex-1 max-w-[1640px] w-full mx-auto flex relative">
+
+    <!-- CỘT DANH SÁCH BÀI THÍ NGHIỆM BÊN TRÁI -->
+    <aside id="sidebar-panel" class="fixed inset-y-0 left-0 z-40 w-80 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 shadow-xl lg:shadow-none">
+      <div class="p-3 border-b border-slate-200 bg-slate-50/80 space-y-2">
+        <div class="flex items-center justify-between lg:hidden">
+          <span class="font-bold text-sm text-slate-800">Danh mục 26 thí nghiệm</span>
+          <button id="close-sidebar-btn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200">✕</button>
+        </div>
+
+        <!-- Ô tìm kiếm đồng bộ trong sidebar -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="sidebar-search-input" placeholder="Lọc theo tên bài, hiện tượng..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        </div>
+
+        <!-- Bộ lọc khối trên mobile/sidebar -->
+        <div class="grid grid-cols-5 gap-1 bg-slate-200/70 p-1 rounded-xl md:hidden" id="sidebar-grade-tabs">
+          <button data-grade="all" class="grade-tab active py-1 text-[11px] font-bold rounded-lg bg-white text-slate-900">Tất cả</button>
+          <button data-grade="6" class="grade-tab py-1 text-[11px] font-bold rounded-lg text-emerald-700">K6</button>
+          <button data-grade="7" class="grade-tab py-1 text-[11px] font-bold rounded-lg text-blue-700">K7</button>
+          <button data-grade="8" class="grade-tab py-1 text-[11px] font-bold rounded-lg text-amber-700">K8</button>
+          <button data-grade="9" class="grade-tab py-1 text-[11px] font-bold rounded-lg text-violet-700">K9</button>
+        </div>
+
+        <!-- Chú thích mã màu các Khối -->
+        <div class="flex items-center justify-between text-[10px] font-bold px-1 pt-0.5">
+          <span class="flex items-center gap-1 text-emerald-700"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Khối 6</span>
+          <span class="flex items-center gap-1 text-blue-700"><span class="w-2 h-2 rounded-full bg-blue-500"></span>Khối 7</span>
+          <span class="flex items-center gap-1 text-amber-700"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Khối 8</span>
+          <span class="flex items-center gap-1 text-violet-700"><span class="w-2 h-2 rounded-full bg-violet-500"></span>Khối 9</span>
+        </div>
+      </div>
+
+      <div id="experiment-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 max-h-[calc(100vh-155px)]">
+        <!-- Render bằng JS -->
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+    <!-- KHU VỰC THỰC HÀNH CHÍNH BÊN PHẢI -->
+    <main class="flex-1 p-3 sm:p-5 overflow-x-hidden space-y-4">
+
+      <!-- 1. BANNER TIÊU ĐỀ BÀI HỌC PHỐI MÀU PASTEL THEO KHỐI & BỘ DỤNG CỤ ĐO ẢO -->
+      <div id="exp-header-card" class="rounded-2xl border p-4 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-3 transition-colors duration-200" style="background-color: #f5f3ff; border-color: #ddd6fe;">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="exp-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold text-white shadow-2xs" style="background-color: #7c3aed;">K9-04</span>
+            <span id="exp-grade-pill" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-white/80 text-violet-800 border border-violet-200">Vật lý Lớp 9</span>
+            <span id="exp-topic" class="text-xs font-semibold text-slate-600">Chủ đề: Thấu kính & Mắt</span>
+          </div>
+          <h2 id="exp-title" class="text-lg sm:text-xl font-extrabold text-slate-900">Thấu kính hội tụ, Thấu kính phân kì (3 tia sáng đặc biệt), Kính lúp & Mắt</h2>
+        </div>
+
+        <!-- Thanh công cụ đo ảo kéo thả trực tiếp trên Canvas -->
+        <div class="flex flex-wrap items-center gap-2 bg-white/85 backdrop-blur-xs p-2 rounded-xl border border-slate-200/80 shadow-2xs">
+          <span class="text-xs font-bold text-slate-600 px-1">Dụng cụ đo ảo:</span>
+          <button id="tool-ruler" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50/70 border border-amber-200 text-amber-900 hover:bg-amber-100 flex items-center gap-1.5 transition">
+            <span>📏</span> Thước thẳng (cm)
+          </button>
+          <button id="tool-protractor" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-50/70 border border-sky-200 text-sky-900 hover:bg-sky-100 flex items-center gap-1.5 transition">
+            <span>📐</span> Thước đo góc 180°
+          </button>
+          <button id="tool-stopwatch" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50/70 border border-emerald-200 text-emerald-900 hover:bg-emerald-100 flex items-center gap-1.5 transition">
+            <span>⏱️</span> Đồng hồ bấm giây
+          </button>
+          <button id="btn-reset-exp" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 flex items-center gap-1 transition" title="Đặt lại thí nghiệm">
+            <span>↺</span> Đặt lại
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. LƯỚI KHUNG MÔ PHỎNG CANVAS (8 CỘT) + BẢNG ĐIỀU KHIỂN PASTEL THEO KHỐI (4 CỘT) -->
+      <div id="workspace-grid" class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+        <!-- KHUNG MÔ PHỎNG HTML5 CANVAS 2D 60FPS -->
+        <div class="xl:col-span-8 flex flex-col gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden relative">
+            <div class="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div id="live-readout" class="font-mono-tech font-semibold text-slate-800 flex flex-wrap items-center gap-2">
+                <span>Trạng thái: Sẵn sàng</span>
+              </div>
+              <span class="text-[11px] font-medium text-slate-500 bg-white px-2.5 py-0.5 rounded-full border border-slate-200">🖱️ Kéo thả vật thể hoặc thước đo trực tiếp trên khung hình</span>
+            </div>
+
+            <div id="canvas-wrapper" class="relative w-full h-[450px] sm:h-[510px] canvas-grid-bg select-none overflow-hidden">
+              <canvas id="sim-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+              <!-- Hộp đồng hồ bấm giây kỹ thuật số nổi -->
+              <div id="stopwatch-widget" class="hidden absolute top-3 right-3 bg-slate-900/95 text-white p-3 rounded-2xl shadow-lg border border-slate-700 w-48 backdrop-blur-xs">
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                  <span class="font-bold tracking-wide">ĐỒNG HỒ BẤM GIỜ</span>
+                  <button id="close-stopwatch" class="text-slate-400 hover:text-white font-bold">✕</button>
+                </div>
+                <div id="stopwatch-display" class="font-mono-tech text-2xl font-bold text-emerald-400 text-center my-1 tracking-wider">00:00.00</div>
+                <div class="grid grid-cols-2 gap-1.5 mt-2">
+                  <button id="sw-start-stop" class="py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition">Bắt đầu</button>
+                  <button id="sw-reset" class="py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold transition">Về 0</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. BẢNG GHI SỐ LIỆU THỰC HÀNH (NỀN XANH NHẠT DỊU) -->
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/45 p-4 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                <h3 class="font-bold text-sm text-sky-950">Bảng Ghi Số Liệu Thực Hành</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-record-data" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white hover:bg-sky-700 shadow-2xs transition">
+                  + Ghi kết quả đo
+                </button>
+                <button id="btn-clear-data" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">
+                  Xóa bảng
+                </button>
+                <button id="btn-export-csv" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-2xs transition">
+                  ⬇ Xuất CSV
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-44 bg-white border border-sky-200/80 rounded-xl">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-sky-100/70 text-sky-950 font-bold border-b border-sky-200">
+                  <tr>
+                    <th class="py-2 px-3 w-14">Lần đo</th>
+                    <th class="py-2 px-3">Bài / Chế độ thí nghiệm</th>
+                    <th class="py-2 px-3">Kết quả đo & Đại lượng vật lý</th>
+                    <th class="py-2 px-3">Công thức / Nhận xét</th>
+                  </tr>
+                </thead>
+                <tbody id="data-table-body" class="divide-y divide-slate-100">
+                  <tr>
+                    <td colspan="4" class="py-4 text-center text-slate-400">Nhấn "+ Ghi kết quả đo" để lưu số liệu thực hành vào bảng</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- BẢNG ĐIỀU KHIỂN THÔNG SỐ TƯƠNG TÁC (NỀN PASTEL NHẸ THEO KHỐI) -->
+        <div class="xl:col-span-4 flex flex-col gap-4">
+          <div id="controls-panel-card" class="rounded-2xl border p-4 shadow-2xs flex-1 flex flex-col justify-between transition-colors duration-200" style="background-color: #f5f3ff; border-color: #ddd6fe;">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/70">
+                <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                  <span id="controls-icon-box" class="w-6 h-6 rounded-lg text-white flex items-center justify-center text-xs" style="background-color: #7c3aed;">⚙</span>
+                  Bảng Điều Khiển Thí Nghiệm
+                </h3>
+                <span class="text-[11px] font-bold bg-white/80 text-slate-700 px-2.5 py-0.5 rounded-full border border-slate-200">Tương tác trực tiếp</span>
+              </div>
+
+              <div id="controls-container" class="space-y-3.5">
+                <!-- Render tự động theo từng bài -->
+              </div>
+            </div>
+
+            <!-- Hộp phân tích vật lý trực tiếp -->
+            <div class="mt-4 p-3.5 rounded-xl bg-white/90 border border-slate-200/90 text-xs space-y-1.5 shadow-2xs">
+              <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                <span>📐</span> Phân tích & Công thức quang/vật lý:
+              </div>
+              <div id="formula-content" class="text-slate-700 leading-relaxed font-mono-tech text-[11px]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. BỐN THẺ NỘI DUNG SƯ PHẠM PHÂN MÀU PASTEL NHẸ NHÀNG DỄ PHÂN BIỆT -->
+      <section id="pedagogy-panel" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 pt-1">
+        <!-- Thẻ 1: Mục tiêu thí nghiệm (Xanh dương nhạt) -->
+        <div class="rounded-2xl border border-blue-200 bg-blue-50/60 p-4 shadow-2xs">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs">1</span>
+            <h4 class="font-extrabold text-sm text-blue-950">Mục tiêu thí nghiệm</h4>
+          </div>
+          <p id="card-objective" class="text-xs text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Thẻ 2: Hướng dẫn thao tác (Xanh ngọc nhạt) -->
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 shadow-2xs">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs">2</span>
+            <h4 class="font-extrabold text-sm text-emerald-950">Hướng dẫn thao tác</h4>
+          </div>
+          <p id="card-guide" class="text-xs text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Thẻ 3: Giải thích hiện tượng thực tế SGK & SGV (Vàng kem nhạt) -->
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/65 p-4 shadow-2xs">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-7 h-7 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold text-xs shadow-2xs">3</span>
+            <h4 class="font-extrabold text-sm text-amber-950">Giải thích hiện tượng thực tế</h4>
+          </div>
+          <p id="card-realworld" class="text-xs text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Thẻ 4: Kết luận trọng tâm & Câu hỏi củng cố (Tím oải hương nhạt) -->
+        <div class="rounded-2xl border border-violet-200 bg-violet-50/60 p-4 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-7 h-7 rounded-xl bg-violet-600 text-white flex items-center justify-center font-bold text-xs shadow-2xs">4</span>
+              <h4 class="font-extrabold text-sm text-violet-950">Kết luận trọng tâm & Củng cố</h4>
+            </div>
+            <p id="card-conclusion" class="text-xs text-slate-700 leading-relaxed mb-2"></p>
+          </div>
+          <div>
+            <button id="btn-toggle-answer" class="text-xs font-bold text-violet-800 bg-white/90 hover:bg-white border border-violet-200 px-3 py-1.5 rounded-xl transition w-full text-left flex items-center justify-between">
+              <span>💡 Câu hỏi & Đáp án SGK/SGV</span>
+              <span>▼</span>
+            </button>
+            <div id="card-answer" class="hidden mt-2 p-2.5 rounded-xl bg-white/95 border border-violet-200 text-xs text-slate-700 leading-relaxed space-y-1"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- THÔNG BÁO TOAST -->
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-2">
+    <div class="bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="text-emerald-400">✓</span>
+      <span id="toast-message">Đã lưu kết quả</span>
+    </div>
+  </div>
+
+<script>
+/**
+ * ============================================================================
+ * PHÒNG THÍ NGHIỆM ẢO VẬT LÝ THCS (KHỐI 6, 7, 8, 9) — GDPT 2018 & PHET
+ * ============================================================================
+ */
+
+// BẢNG MÀU PASTEL CHUẨN THEO TỪNG KHỐI LỚP
+const GRADE_THEMES = {
+  '6': {
+    name: 'KHTN Lớp 6',
+    bg: '#ecfdf5',
+    border: '#a7f3d0',
+    accent: '#059669',
+    badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    pillText: 'text-emerald-800 border-emerald-200'
+  },
+  '7': {
+    name: 'KHTN Lớp 7',
+    bg: '#eff6ff',
+    border: '#bfdbfe',
+    accent: '#2563eb',
+    badgeBg: 'bg-blue-100 text-blue-800 border-blue-200',
+    pillText: 'text-blue-800 border-blue-200'
+  },
+  '8': {
+    name: 'KHTN Lớp 8',
+    bg: '#fffbeb',
+    border: '#fde68a',
+    accent: '#d97706',
+    badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+    pillText: 'text-amber-800 border-amber-200'
+  },
+  '9': {
+    name: 'KHTN Lớp 9',
+    bg: '#f5f3ff',
+    border: '#ddd6fe',
+    accent: '#7c3aed',
+    badgeBg: 'bg-violet-100 text-violet-800 border-violet-200',
+    pillText: 'text-violet-800 border-violet-200'
+  }
+};
+
+// HỆ THỐNG ÂM THANH WEB AUDIO API TỰ CHỨA 100%
+const SoundEngine = {
+  ctx: null,
+  enabled: true,
+  lastBellTime: 0,
+  lastAlarmTime: 0,
+
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  },
+
+  playBellStrike() {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    if (now - this.lastBellTime < 0.08) return;
+    this.lastBellTime = now;
+
+    [1520, 2310, 3240].forEach((f, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = idx === 0 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.08 / (idx + 1), now);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    });
+  },
+
+  playFireAlarm() {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    if (now - this.lastAlarmTime < 0.45) return;
+    this.lastAlarmTime = now;
+
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(880, now);
+    osc.frequency.linearRampToValueAtTime(1320, now + 0.2);
+    osc.frequency.linearRampToValueAtTime(880, now + 0.4);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.43);
+  },
+
+  playTone(freq = 440, volume = 0.15) {
+    if (!this.enabled) return;
+    this.init();
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(Math.min(0.24, volume * 0.24), now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.46);
+  }
+};
+
+// DANH MỤC ĐẦY ĐỦ 26 BÀI THÍ NGHIỆM CHUẨN GDPT 2018 (KHỐI 6, 7, 8, 9)
+const EXPERIMENTS = [
+  // ==================== KHỐI 6 (5 BÀI) ====================
+  {
+    id: 'K6-01', grade: '6', topic: 'Các phép đo cơ bản',
+    title: 'Đo chiều dài, đo khối lượng, đo thời gian, đo nhiệt độ',
+    objective: 'Biết cách chọn dụng cụ đo có GHĐ và ĐCNN phù hợp; đặt mắt vuông góc với vạch chia để tránh sai số thị sai khi đo chiều dài, khối lượng, thời gian và nhiệt độ.',
+    guide: 'Chọn loại dụng cụ (Thước chia độ, Cân đồng hồ, Nhiệt kế). Thay đổi kích thước/nhiệt độ vật mẫu và kéo thanh góc nhìn mắt để kiểm tra sai số thị sai.',
+    realworld: 'Khi dùng nhiệt kế y tế đo thân nhiệt, cần vẩy cho thủy ngân tụt xuống dưới 35°C trước khi đo và đọc ngang tầm mắt với mực chất lỏng.',
+    conclusion: 'Để đo chính xác cần: ước lượng đại lượng cần đo, chọn dụng cụ có GHĐ và ĐCNN phù hợp, hiệu chỉnh vạch 0 và đặt mắt nhìn vuông góc với vạch chia.',
+    question: 'Tại sao khi đọc số chỉ trên thước đo chiều dài hoặc nhiệt kế, ta phải đặt mắt nhìn vuông góc với vạch chia?',
+    answer: 'Đặt mắt vuông góc giúp tránh sai số thị sai (nhìn xiên làm vạch chỉ bị lệch sang trái hoặc phải so với giá trị thực).',
+    defaultState: { mode: 'ruler', itemLen: 7.4, eyeAngle: 0, temp: 37.2, mass: 350 }
+  },
+  {
+    id: 'K6-02', grade: '6', topic: 'Lực & Biến dạng lò xo',
+    title: 'Biểu diễn lực & Biến dạng lò xo (Định luật Hooke)',
+    objective: 'Biểu diễn được vectơ lực (gốc, phương, chiều, độ lớn). Khảo sát độ dãn của lò xo treo thẳng đứng tỉ lệ thuận với trọng lượng vật treo.',
+    guide: 'Treo thêm các quả nặng 50g lên lò xo hoặc điều chỉnh độ cứng k. Quan sát chiều dài tự nhiên l0, độ dãn Δl và hai vectơ lực cân bằng.',
+    realworld: 'Lực kế lò xo hoạt động dựa trên tính chất độ dãn của lò xo tỉ lệ thuận với lực kéo tác dụng trong giới hạn đàn hồi.',
+    conclusion: 'Trong giới hạn đàn hồi, độ dãn của lò xo tỉ lệ thuận với lực kéo tác dụng vào nó (Δl = F / k).',
+    question: 'Một lò xo dài tự nhiên 10 cm. Treo quả nặng 100g thì lò xo dài 12 cm. Nếu treo quả nặng 250g thì lò xo dài bao nhiêu cm?',
+    answer: 'Cứ 100g lò xo dãn 2 cm => 250g lò xo dãn 5 cm. Chiều dài lò xo khi đó là 10 + 5 = 15 cm.',
+    defaultState: { masses: 2, stiffness: 50, showVector: true }
+  },
+  {
+    id: 'K6-03', grade: '6', topic: 'Trọng lực, Lực ma sát & Lực cản',
+    title: 'Trọng lực, lực hấp dẫn, lực ma sát & lực cản của nước',
+    objective: 'Phân biệt khối lượng và trọng lượng. Quan sát lực ma sát nghỉ, ma sát trượt trên các bề mặt khác nhau và lực cản của nước khi vật chuyển động.',
+    guide: 'Chọn chế độ Kéo vật trên bề mặt (Băng trơn, Gỗ nhẵn, Mặt nhám) hoặc Thả vật rơi trong Không khí vs Trong nước để quan sát lực cản.',
+    realworld: 'Tàu ngầm và cá heo có hình dạng thuôn nhọn (khí động/thủy động học) để giảm tối đa lực cản của nước khi bơi nhanh.',
+    conclusion: 'Lực ma sát cản trở chuyển động trượt/lăn của vật; bề mặt càng nhám lực ma sát càng lớn. Mọi vật chuyển động trong nước đều chịu lực cản của nước.',
+    question: 'Khi ô tô bị sa lầy trên bùn trơn, người ta thường lót ván hoặc rải đá dăm dưới bánh xe nhằm mục đích gì?',
+    answer: 'Nhằm tăng độ nhám bề mặt tiếp xúc, tăng lực ma sát giữa bánh xe và mặt đường giúp bánh xe bám đường thoát khỏi vũng lầy.',
+    defaultState: { mode: 'friction', pullForce: 12, surface: 'wood', posX: 120, velX: 0, dropY: 60 }
+  },
+  {
+    id: 'K6-04', grade: '6', topic: 'Năng lượng & Cuộc sống',
+    title: 'Năng lượng, sự truyền & chuyển hoá năng lượng, năng lượng tái tạo & hao phí',
+    objective: 'Nhận biết các dạng năng lượng và sự chuyển hóa năng lượng (Quang năng/Thủy năng/Gió → Điện năng → Cơ năng & Nhiệt năng hao phí).',
+    guide: 'Chọn nguồn năng lượng (Mặt Trời, Tua-bin Gió, Thủy điện), điều chỉnh cường độ nguồn để xem biểu đồ năng lượng có ích và năng lượng hao phí.',
+    realworld: 'Đèn LED tiết kiệm điện hơn đèn sợi đốt vì phần lớn điện năng chuyển hóa thành quang năng có ích, tỉ lệ nhiệt năng hao phí rất nhỏ.',
+    conclusion: 'Năng lượng không tự sinh ra cũng không tự mất đi mà chỉ truyền từ vật này sang vật khác hoặc chuyển hóa từ dạng này sang dạng khác; luôn kèm theo một phần năng lượng hao phí.',
+    question: 'Trong hoạt động của quạt điện, dạng năng lượng nào là có ích và dạng năng lượng nào là hao phí?',
+    answer: 'Động năng làm quay cánh quạt tạo gió là có ích; nhiệt năng làm nóng động cơ và tiếng ồn là năng lượng hao phí.',
+    defaultState: { source: 'solar', intensity: 80 }
+  },
+  {
+    id: 'K6-05', grade: '6', topic: 'Trái Đất & Bầu trời',
+    title: 'Chuyển động nhìn thấy của Mặt Trời, các pha Mặt Trăng, Hệ Mặt Trời & Ngân Hà',
+    objective: 'Giải thích chuyển động biểu kiến của Mặt Trời, chu kỳ các pha Mặt Trăng (Nhật thực, Nguyệt thực), cấu trúc Hệ Mặt Trời 8 hành tinh và Dải Ngân Hà.',
+    guide: 'Chọn chế độ (Pha Mặt Trăng & Nhật/Nguyệt thực hoặc Hệ Mặt Trời 8 hành tinh). Kéo thanh góc quỹ đạo để quan sát góc nhìn kép từ vũ trụ và từ Trái Đất.',
+    realworld: 'Nhật thực xảy ra ban ngày khi Mặt Trăng đi vào giữa Mặt Trời và Trái Đất; Nguyệt thực xảy ra vào đêm Trăng tròn khi Mặt Trăng đi vào vùng bóng tối của Trái Đất.',
+    conclusion: 'Mặt Trăng quay quanh Trái Đất và phản xạ ánh sáng Mặt Trời tạo nên các pha; Trái Đất và 7 hành tinh khác quay quanh Mặt Trời trong Dải Ngân Hà.',
+    question: 'Vào ngày Rằm (15 âm lịch), vị trí tương đối của Mặt Trời, Trái Đất và Mặt Trăng như thế nào nên ta thấy Trăng tròn?',
+    answer: 'Trái Đất nằm ở khoảng giữa Mặt Trời và Mặt Trăng, toàn bộ nửa bán cầu được chiếu sáng của Mặt Trăng hướng về phía Trái Đất.',
+    defaultState: { skyMode: 'moon', moonAngle: 180, autoPlay: true }
+  },
+
+  // ==================== KHỐI 7 (5 BÀI) ====================
+  {
+    id: 'K7-01', grade: '7', topic: 'Tốc độ',
+    title: 'Đo tốc độ - Đồ thị quãng đường và thời gian (s - t)',
+    objective: 'Xác định tốc độ v = s/t qua hai cổng quang điện và vẽ trực tiếp đồ thị quãng đường - thời gian (s - t) theo thời gian thực.',
+    guide: 'Điều chỉnh tốc độ xe ở chặng 1 (0–5s) và chặng 2 (5–10s), nhấn Chạy mô phỏng để quan sát xe đi qua cổng quang và đường đồ thị s - t.',
+    realworld: 'Thiết bị bắn tốc độ giao thông đo thời gian xe chạy qua hai vạch cảm ứng cách nhau một khoảng cố định để tính tốc độ tức thời.',
+    conclusion: 'Đồ thị quãng đường - thời gian của chuyển động thẳng đều là đường thẳng nghiêng xuất phát từ gốc tọa độ; đường nằm ngang biểu thị vật đứng yên.',
+    question: 'Trên đồ thị quãng đường - thời gian (s - t), đoạn đồ thị nằm ngang song song với trục thời gian cho biết điều gì?',
+    answer: 'Cho biết thời gian trôi đi nhưng quãng đường không đổi, tức là vật đang đứng yên (tốc độ v = 0).',
+    defaultState: { v1: 15, v2: 25, running: false, time: 0, dist: 0, history: [{t:0, s:0}] }
+  },
+  {
+    id: 'K7-02', grade: '7', topic: 'Âm thanh',
+    title: 'Sóng âm, độ to và độ cao của âm, phản xạ âm',
+    objective: 'Phân biệt tần số dao động quyết định độ cao (trầm/bổng) và biên độ dao động quyết định độ to của âm; khảo sát hiện tượng phản xạ âm (tiếng vang).',
+    guide: 'Thay đổi tần số f (Hz) và biên độ A (%) trên dao động ký, nhấn nút nghe âm thanh thật qua Web Audio API hoặc chuyển sang chế độ đo tiếng vang phản xạ âm.',
+    realworld: 'Tường rạp chiếu phim và phòng hòa nhạc thường ốp vật liệu xốp, nhung sần sùi để hấp thụ âm, hạn chế phản xạ âm gây tiếng vang.',
+    conclusion: 'Âm phát ra càng cao (bổng) khi tần số dao động càng lớn; âm phát ra càng to khi biên độ dao động càng lớn. Tiếng vang xuất hiện khi âm phản xạ cách âm trực tiếp ít nhất 1/15 giây.',
+    question: 'Khi vặn dây đàn ghi-ta căng hơn thì âm phát ra nghe bổng hơn hay trầm hơn? Vì sao?',
+    answer: 'Âm phát ra nghe bổng hơn vì dây đàn căng hơn dao động nhanh hơn, tần số dao động f lớn hơn.',
+    defaultState: { soundMode: 'osc', freq: 440, amp: 60, wallDist: 25 }
+  },
+  {
+    id: 'K7-03', grade: '7', topic: 'Ánh sáng',
+    title: 'Năng lượng ánh sáng, tia sáng, vùng tối & vùng nửa tối',
+    objective: 'Nhận biết ánh sáng mang năng lượng, biểu diễn chùm sáng/tia sáng và giải thích sự tạo thành vùng tối, vùng nửa tối phía sau vật cản sáng.',
+    guide: 'Chọn nguồn sáng điểm hoặc nguồn sáng rộng, di chuyển vật cản sáng và thay đổi kích thước để quan sát vùng tối hoàn toàn và vùng nửa tối trên màn.',
+    realworld: 'Đèn phẫu thuật trong bệnh viện gồm nhiều bóng đèn bố trí thành chùm rộng để triệt tiêu vùng tối phía sau tay bác sĩ.',
+    conclusion: 'Trong môi trường trong suốt và đồng tính, ánh sáng truyền đi theo đường thẳng. Nguồn sáng rộng tạo ra cả vùng tối và vùng nửa tối phía sau vật cản.',
+    question: 'Tại sao khi đặt bàn tay dưới ánh đèn tuýp dài thì bóng trên bàn lại mờ ở viền (có vùng nửa tối) thay vì sắc nét như dưới đèn pin nhỏ?',
+    answer: 'Vì bóng đèn tuýp là nguồn sáng rộng nên có những vùng trên bàn chỉ nhận được ánh sáng từ một phần của bóng đèn chiếu tới.',
+    defaultState: { lightType: 'wide', objX: 340, objR: 45 }
+  },
+  {
+    id: 'K7-04', grade: '7', topic: 'Phản xạ ánh sáng',
+    title: 'Sự phản xạ ánh sáng & Dựng ảnh của vật qua gương phẳng',
+    objective: 'Kiểm chứng định luật phản xạ ánh sáng (góc phản xạ i\' = góc tới i) và dựng ảnh ảo của vật qua gương phẳng đối xứng với vật qua mặt gương.',
+    guide: 'Chọn chế độ Định luật phản xạ ánh sáng (thay đổi góc tới i) hoặc Dựng ảnh qua gương phẳng (kéo khoảng cách vật AB trước gương).',
+    realworld: 'Gương chiếu hậu xe máy giúp người lái quan sát phương tiện phía sau; kính tiềm vọng dùng hai gương phẳng đặt song song nghiêng 45°.',
+    conclusion: 'Tia phản xạ nằm trong mặt phẳng tới và góc phản xạ bằng góc tới (i\' = i). Ảnh của vật tạo bởi gương phẳng là ảnh ảo, lớn bằng vật và đối xứng với vật qua gương.',
+    question: 'Một tia sáng chiếu tới gương phẳng hợp với mặt gương một góc 35°. Tính góc tới và góc phản xạ.',
+    answer: 'Góc tới i = 90° - 35° = 55°. Theo định luật phản xạ ánh sáng, góc phản xạ i\' = i = 55°.',
+    defaultState: { mode: 'law', incidentAngle: 40, objDist: 140 }
+  },
+  {
+    id: 'K7-05', grade: '7', topic: 'Từ trường',
+    title: 'Nam châm, từ trường & Chế tạo nam châm điện đơn giản',
+    objective: 'Quan sát phổ đường sức từ dày đặc xung quanh nam châm thẳng, nam châm chữ U và ống dây có dòng điện theo quy tắc: Ra cực Bắc (N) - Vào cực Nam (S).',
+    guide: 'Chọn loại nam châm (NC Thẳng, NC Chữ U, NC Điện). Kéo thả kim la bàn tự do quanh nam châm hoặc thay đổi cường độ dòng điện, số vòng dây ống dây.',
+    realworld: 'Cần cẩu điện từ trong nhà máy thép dùng nam châm điện công suất lớn để hút hàng tấn phế liệu sắt thép khi đóng điện và thả ra khi ngắt điện.',
+    conclusion: 'Xung quanh nam châm và dòng điện có từ trường. Bên ngoài nam châm, các đường sức từ có chiều đi ra từ cực Bắc (N) và đi vào ở cực Nam (S).',
+    question: 'Làm thế nào để tăng lực từ của một nam châm điện đơn giản mà không cần thay đổi lõi sắt non?',
+    answer: 'Ta có thể tăng cường độ dòng điện chạy qua ống dây (tăng số pin) hoặc quấn thêm nhiều vòng dây dẫn quanh lõi sắt.',
+    defaultState: { magnetType: 'bar', compassX: 430, compassY: 160, current: 2.5, turns: 12, reversed: false }
+  },
+
+  // ==================== KHỐI 8 (8 BÀI) ====================
+  {
+    id: 'K8-01', grade: '8', topic: 'Khối lượng riêng & Áp suất',
+    title: 'Khối lượng riêng và áp suất trên một bề mặt',
+    objective: 'Hiểu công thức khối lượng riêng D = m/V và áp suất trên một bề mặt p = F/S. Giải thích cách tăng/giảm áp suất thông qua áp lực F và diện tích bị ép S.',
+    guide: 'Đặt khối hộp nằm ngang (diện tích S lớn) hoặc dựng đứng (diện tích S nhỏ) lên lớp cát mềm, thay đổi khối lượng để so sánh độ lún của cát.',
+    realworld: 'Lưỡi dao, đầu đinh được mài nhọn để giảm diện tích bị ép S nhằm tăng áp suất; xe tăng lắp xích bản rộng để giảm áp suất tránh lún bùn.',
+    conclusion: 'Áp suất được tính bằng độ lớn áp lực trên một đơn vị diện tích bị ép: p = F / S (đơn vị Pascal - Pa).',
+    question: 'Một người đứng bằng hai chân trên sàn nhà. Nếu người đó co một chân lên thì áp suất tác dụng lên sàn nhà thay đổi thế nào?',
+    answer: 'Diện tích bị ép S giảm đi một nửa trong khi áp lực F không đổi nên áp suất p = F/S tăng lên gấp đôi.',
+    defaultState: { mass: 4, orientation: 'flat' }
+  },
+  {
+    id: 'K8-02', grade: '8', topic: 'Áp suất chất lỏng & Khí quyển',
+    title: 'Áp suất chất lỏng & Áp suất khí quyển',
+    objective: 'Khảo sát áp suất chất lỏng p = d.h tăng theo độ sâu h (bình phun tia nước 3 độ cao, bình thông nhau) và thí nghiệm áp suất khí quyển.',
+    guide: 'Chọn chế độ Bình tia nước & Áp kế chất lỏng (kéo đầu đo độ sâu h) hoặc Cốc nước úp ngược / Ống Torricelli minh họa áp suất khí quyển.',
+    realworld: 'Đập thủy điện luôn được xây chân đập dày hơn nhiều so với mặt đập vì càng xuống sâu áp suất nước tác dụng lên thân đập càng lớn.',
+    conclusion: 'Chất lỏng gây ra áp suất theo mọi phương và tăng tỉ lệ thuận với độ sâu (p = d.h). Trái Đất được bao bọc bởi lớp khí quyển gây ra áp suất khí quyển theo mọi phương.',
+    question: 'Tại sao bình nước có 3 lỗ nhỏ ở các độ cao khác nhau thì tia nước ở lỗ thấp nhất lại phun xa nhất?',
+    answer: 'Vì lỗ thấp nhất có độ sâu h lớn nhất nên áp suất chất lỏng p = d.h tại đó lớn nhất, đẩy tia nước phun mạnh và xa nhất.',
+    defaultState: { liqMode: 'tank', liquid: 'water', probeDepth: 160 }
+  },
+  {
+    id: 'K8-03', grade: '8', topic: 'Lực đẩy Archimedes',
+    title: 'Lực đẩy Archimedes & Điều kiện vật nổi, vật chìm',
+    objective: 'Kiểm chứng công thức lực đẩy Archimedes FA = d.V. So sánh trọng lượng P và lực đẩy FA để xác định điều kiện vật nổi, lơ lửng hay chìm.',
+    guide: 'Chọn chất liệu khối vật (Gỗ, Nhựa, Nhôm, Sắt) và điều chỉnh độ sâu nhúng vật vào bình nước có lực kế treo phía trên.',
+    realworld: 'Tàu thủy bằng thép nặng hàng vạn tấn vẫn nổi được trên biển vì thân tàu được chế tạo rỗng để tăng thể tích chiếm chỗ, tạo lực đẩy Archimedes cân bằng trọng lượng tàu.',
+    conclusion: 'Mọi vật nhúng vào chất lỏng đều chịu một lực đẩy hướng thẳng đứng từ dưới lên có độ lớn bằng trọng lượng phần chất lỏng bị vật chiếm chỗ (FA = d.V).',
+    question: 'Thả một hòn bi sắt và một khối gỗ có cùng thể tích vào nước. Khi cả hai nằm hoàn toàn trong nước, vật nào chịu lực đẩy Archimedes lớn hơn?',
+    answer: 'Cả hai chịu lực đẩy Archimedes bằng nhau vì cùng thể tích chiếm chỗ V trong cùng một chất lỏng (FA = d.V).',
+    defaultState: { material: 'wood', submerged: 0.6 }
+  },
+  {
+    id: 'K8-04', grade: '8', topic: 'Tác dụng làm quay của lực',
+    title: 'Tác dụng làm quay của lực, moment lực, đòn bẩy và ứng dụng',
+    objective: 'Tính moment lực M = F.d, thiết lập cân bằng đòn bẩy (F1.d1 = F2.d2) và khám phá các ứng dụng: Máy bắn đá, Mặt phẳng nghiêng, Ròng rọc.',
+    guide: 'Chọn chế độ Đòn bẩy cân bằng, Máy bắn đá (Catapult) hoặc Hệ thống Ròng rọc để thử nghiệm lợi ích về lực và đường đi.',
+    realworld: 'Máy bắn đá thời cổ đại sử dụng đòn bẩy có cánh tay đòn lực kéo ngắn và cánh tay đòn đặt đá dài để tạo tốc độ ném viên đá đi rất xa.',
+    conclusion: 'Tác dụng làm quay của lực phụ thuộc vào độ lớn lực và cánh tay đòn (M = F.d). Đòn bẩy cân bằng khi tổng moment làm quay cùng chiều bằng tổng moment ngược chiều.',
+    question: 'Để mở một chiếc bu-lông bị rỉ sét chặt, người thợ thường lồng thêm một ống tuýp sắt dài vào cán cờ-lê để làm gì?',
+    answer: 'Để tăng cánh tay đòn d của lực, giúp tạo ra moment lực M = F.d lớn hơn nhiều lần với cùng một lực tác dụng.',
+    defaultState: { leverMode: 'balance', leftMass: 3, leftDist: 4, rightMass: 2, rightDist: 6, catapultAngle: 45, launchT: 0 }
+  },
+  {
+    id: 'K8-05', grade: '8', topic: 'Điện học cơ bản',
+    title: 'Hiện tượng nhiễm điện do cọ xát & Hai loại điện tích',
+    objective: 'Giải thích hiện tượng nhiễm điện do cọ xát bằng sự dịch chuyển của electron. Kiểm chứng hai điện tích cùng dấu đẩy nhau, khác dấu hút nhau.',
+    guide: 'Nhấn nút cọ xát thanh nhựa vào mảnh len khô để tích điện âm, sau đó kéo thanh nhựa lại gần quả cầu bấc hoặc các vụn giấy nhẹ.',
+    realworld: 'Xe chở xăng dầu thường kéo theo một sợi xích sắt chạm xuống mặt đường để dẫn điện tích sinh ra do cọ xát xuống đất, phòng chống cháy nổ.',
+    conclusion: 'Nhiều vật sau khi bị cọ xát có khả năng hút các vật nhẹ (nhiễm điện). Có hai loại điện tích là điện tích dương (+) và điện tích âm (-).',
+    question: 'Sau khi cọ xát thanh nhựa sẫm màu vào mảnh vải khô, thanh nhựa nhiễm điện âm. Khi đó electron đã dịch chuyển như thế nào?',
+    answer: 'Electron (mang điện tích âm) đã dịch chuyển từ mảnh vải khô sang thanh nhựa, làm thanh nhựa thừa electron nên nhiễm điện âm.',
+    defaultState: { chargeLevel: 50, rodX: 260 }
+  },
+  {
+    id: 'K8-06', grade: '8', topic: 'Mạch điện đơn giản',
+    title: 'Dòng điện, nguồn điện, mạch điện đơn giản & Đo I, U',
+    objective: 'Phân biệt chiều dòng điện quy ước và chiều chuyển dời của electron tự do. Biết cách mắc Ampe kế nối tiếp và Vôn kế song song để đo I và U.',
+    guide: 'Đóng/mở công tắc K, điều chỉnh hiệu điện thế nguồn pin và bật/tắt hiển thị hạt electron tự do để quan sát số chỉ Ampe kế và Vôn kế.',
+    realworld: 'Trên mỗi thiết bị điện đều ghi giá trị hiệu điện thế định mức (ví dụ 220V) để người dùng mắc vào đúng nguồn điện phù hợp.',
+    conclusion: 'Dòng điện là dòng các điện tích dịch chuyển có hướng. Chiều quy ước của dòng điện đi từ cực dương qua dây dẫn và thiết bị điện tới cực âm của nguồn.',
+    question: 'Tại sao khi đo cường độ dòng điện qua bóng đèn, ta phải mắc Ampe kế nối tiếp với đèn chứ không được mắc song song?',
+    answer: 'Vì điện trở của Ampe kế rất nhỏ; nếu mắc song song sẽ gây đoản mạch (dòng điện cực lớn chạy qua làm hỏng Ampe kế và nguồn điện).',
+    defaultState: { switchClosed: true, voltage: 6, showElectrons: true }
+  },
+  {
+    id: 'K8-07', grade: '8', topic: 'Tác dụng dòng điện & Thiết bị tự động',
+    title: 'Tác dụng dòng điện & Mô hình Chuông điện, Chuông báo cháy, Cửa tự động, Nồi cơm điện, Bàn là',
+    objective: 'Khảo sát tác dụng từ và tác dụng nhiệt của dòng điện qua 5 mô hình nguyên tắc hoạt động chi tiết của thiết bị điện tự động hóa trong gia đình.',
+    guide: 'Chọn 1 trong 5 mô hình thiết bị ở bảng điều khiển: Chuông điện, Chuông báo cháy, Cửa trượt tự động, Nồi cơm điện Curie, Bàn là tự ngắt và tương tác trực tiếp.',
+    realworld: 'Bàn là tự ngắt và chuông báo cháy sử dụng băng kép (thanh lưỡng kim đồng - thép) tự động cong khi nóng lên để đóng hoặc ngắt mạch điện an toàn.',
+    conclusion: 'Dòng điện có tác dụng nhiệt, phát sáng, từ, hóa học và sinh lý. Nhờ kết hợp nam châm điện, băng kép và cảm biến, người ta chế tạo nhiều thiết bị tự động thông minh.',
+    question: 'Trong chuông điện, tại sao khi nhấn giữ nút chuông thì búa gõ lại đập liên tục vào chuông chứ không hút dính chặt vào nam châm điện?',
+    answer: 'Khi nam châm hút lá thép làm búa đập vào chuông thì đồng thời làm hở tiếp điểm ngắt dòng điện -> mất từ trường -> lá thép bật về đóng mạch lại lặp liên tục.',
+    defaultState: {
+      device: 'bell',
+      bellPressed: false,
+      fireTemp: 30,
+      doorPersonX: 90,
+      doorAutoWalk: true,
+      riceCooking: false,
+      riceTemp: 32,
+      ironSetTemp: 150,
+      ironTemp: 30,
+      ironPower: true
+    }
+  },
+  {
+    id: 'K8-08', grade: '8', topic: 'Nhiệt học',
+    title: 'Năng lượng nhiệt và nội năng, sự truyền nhiệt, sự nở vì nhiệt (Đường ray, Gối cầu)',
+    objective: 'Hiểu các hình thức truyền nhiệt (dẫn nhiệt, đối lưu, bức xạ nhiệt) và sự nở vì nhiệt của chất rắn qua mô hình khe hở đường ray tàu hỏa và con lăn gối cầu thép.',
+    guide: 'Chọn mô hình (Khe hở đường ray tàu hỏa, Con lăn ở hai đầu cầu thép, Băng kép lưỡng kim) và kéo thanh nhiệt độ môi trường từ 10°C đến 65°C.',
+    realworld: 'Một đầu cầu thép lớn luôn đặt trên các con lăn di động để khi trời nắng nóng cầu giãn dài tự do mà không gây nứt vỡ trụ cầu bê tông.',
+    conclusion: 'Các chất rắn nở ra khi nóng lên và co lại khi lạnh đi; các chất rắn khác nhau nở vì nhiệt khác nhau (Nhôm > Đồng > Sắt/Thép).',
+    question: 'Tại sao giữa hai đầu thanh ray đường sắt người ta luôn phải để một khe hở nhỏ vài milimet?',
+    answer: 'Để khi trời nắng nóng, thanh ray nở dài ra có khoảng trống giãn nở, tránh hiện tượng ép chặt làm cong vênh đường ray gây trật bánh tàu.',
+    defaultState: { thermalModel: 'railway', envTemp: 25 }
+  },
+
+  // ==================== KHỐI 9 (8 BÀI) ====================
+  {
+    id: 'K9-01', grade: '9', topic: 'Cơ năng & Công suất',
+    title: 'Động năng, thế năng, cơ năng, công và công suất cơ học',
+    objective: 'Khảo sát sự chuyển hóa qua lại giữa động năng Wđ = ½mv² và thế năng Wt = mgh trên máng trượt kiểu PhET Energy Skate Park; kiểm chứng bảo toàn cơ năng.',
+    guide: 'Điều chỉnh độ cao thả vật ban đầu, bật/tắt ma sát và theo dõi biểu đồ cột Động năng, Thế năng, Nhiệt năng và Cơ năng tổng cộng.',
+    realworld: 'Tàu lượn siêu tốc được kéo lên đỉnh dốc cao nhất để tích trữ thế năng cực đại, sau đó lao xuống chuyển hóa thành động năng cực lớn.',
+    conclusion: 'Khi vật chuyển động chỉ dưới tác dụng của trọng lực (không ma sát), động năng và thế năng chuyển hóa qua lại nhưng cơ năng tổng cộng luôn bảo toàn (W = Wđ + Wt = const).',
+    question: 'Khi một quả bóng được ném thẳng đứng lên cao, động năng và thế năng của nó thay đổi thế nào trong quá trình đi lên?',
+    answer: 'Độ cao tăng nên thế năng tăng, đồng thời tốc độ giảm nên động năng giảm (động năng chuyển hóa dần thành thế năng).',
+    defaultState: { startHeight: 80, friction: false, phase: 0 }
+  },
+  {
+    id: 'K9-02', grade: '9', topic: 'Khúc xạ & Phản xạ toàn phần',
+    title: 'Khúc xạ ánh sáng, phản xạ toàn phần, Ảo ảnh & Sợi cáp quang',
+    objective: 'Kiểm chứng định luật khúc xạ n1.sin(i) = n2.sin(r), tìm góc tới hạn igh để xảy ra phản xạ toàn phần và giải thích hiện tượng ảo ảnh, sợi cáp quang.',
+    guide: 'Chọn chế độ (Khúc xạ & Phản xạ toàn phần, Sợi cáp quang truyền tia laser, hoặc Hiện tượng ảo ảnh sa mạc/mặt đường nhựa).',
+    realworld: 'Sợi cáp quang truyền tín hiệu internet tốc độ cao nhờ hiện tượng phản xạ toàn phần liên tiếp bên trong lõi thủy tinh chiết suất cao.',
+    conclusion: 'Phản xạ toàn phần xảy ra khi ánh sáng truyền từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ hơn (n1 > n2) với góc tới i ≥ igh.',
+    question: 'Nêu hai điều kiện bắt buộc để xảy ra hiện tượng phản xạ toàn phần.',
+    answer: '1) Ánh sáng truyền từ môi trường chiết suất lớn sang môi trường chiết suất nhỏ hơn (n1 > n2). 2) Góc tới i ≥ góc tới hạn igh.',
+    defaultState: { optMode: 'refract', n1: 1.33, n2: 1.0, angle: 35, fiberBend: 15 }
+  },
+  {
+    id: 'K9-03', grade: '9', topic: 'Tán sắc ánh sáng',
+    title: 'Lăng kính, tán sắc ánh sáng & Giải thích hiện tượng cầu vồng',
+    objective: 'Quan sát sự tán sắc chùm ánh sáng trắng qua lăng kính thành dải màu biến thiên từ Đỏ đến Tím và giải thích sự hình thành cầu vồng chính/phụ sau mưa.',
+    guide: 'Chọn chế độ Lăng kính tán sắc (chiếu sáng trắng hoặc đơn sắc) hoặc Mô hình giọt nước mưa tạo Cầu vồng (góc 40°–42°).',
+    realworld: 'Cầu vồng xuất hiện khi ánh sáng Mặt Trời chiếu vào hàng triệu giọt nước mưa lơ lửng trong không khí, bị khúc xạ, phản xạ toàn phần và tán sắc.',
+    conclusion: 'Ánh sáng trắng là hỗn hợp của vô số ánh sáng đơn sắc có màu biến thiên liên tục từ Đỏ đến Tím; qua lăng kính tia Tím bị lệch nhiều nhất, tia Đỏ lệch ít nhất.',
+    question: 'Khi chiếu chùm ánh sáng trắng qua lăng kính thủy tinh, tia màu nào bị lệch về phía đáy lăng kính nhiều nhất?',
+    answer: 'Tia màu Tím bị lệch nhiều nhất vì chiết suất của thủy tinh đối với ánh sáng tím lớn hơn các ánh sáng màu khác.',
+    defaultState: { prismMode: 'prism', beamType: 'white' }
+  },
+  {
+    id: 'K9-04', grade: '9', topic: 'Thấu kính & Mắt',
+    title: 'Thấu kính hội tụ, Thấu kính phân kì (3 tia sáng đặc biệt), Kính lúp & Mắt',
+    objective: 'Phân biệt cấu tạo và ký hiệu quang học của thấu kính hội tụ và phân kì. Dựng ảnh thật/ảo bằng 3 tia sáng đặc biệt chuẩn xác và giải thích tật cận thị, lão thị.',
+    guide: 'Chọn hệ quang học (TK Hội tụ, TK Phân kì, Kính lúp, Mắt bình thường, Mắt cận thị, Mắt lão thị). Kéo vật AB trên trục chính hoặc bật/tắt từng tia sáng đặc biệt.',
+    realworld: 'Người bị cận thị nhìn rõ vật ở gần nhưng mờ vật ở xa do ảnh hiện trước võng mạc; phải đeo thấu kính phân kì (kính cận) để đưa ảnh lùi đúng về võng mạc.',
+    conclusion: 'Thấu kính hội tụ cho ảnh thật ngược chiều khi d > f và ảnh ảo cùng chiều lớn hơn vật khi d < f. Thấu kính phân kì luôn cho ảnh ảo cùng chiều nhỏ hơn vật.',
+    question: 'So sánh đặc điểm ảnh của vật sáng đặt trước thấu kính phân kì và thấu kính hội tụ khi vật nằm trong khoảng tiêu cự (d < f).',
+    answer: 'Cả hai đều cho ảnh ảo cùng chiều với vật, nhưng ảnh qua thấu kính phân kì luôn nhỏ hơn vật còn ảnh qua thấu kính hội tụ (d < f) luôn lớn hơn vật.',
+    defaultState: {
+      lensMode: 'converging', // converging, diverging, magnifier, normal_eye, myopia, hyperopia
+      f: 110,
+      d: 220,
+      hObj: 56,
+      showRay1: true,
+      showRay2: true,
+      showRay3: true,
+      showLensGlass: true,
+      wearGlasses: true
+    }
+  },
+  {
+    id: 'K9-05', grade: '9', topic: 'Điện trở & Định luật Ohm',
+    title: 'Điện trở, định luật Ohm, đoạn mạch nối tiếp & đoạn mạch song song',
+    objective: 'Kiểm chứng định luật Ohm I = U/R và công thức tính điện trở tương đương, cường độ dòng điện, hiệu điện thế trong mạch nối tiếp và song song.',
+    guide: 'Chọn kiểu mạch (Điện trở đơn, Nối tiếp R1-R2, Song song R1//R2), điều chỉnh U, R1, R2 để quan sát số chỉ đồng hồ đo và đặc tuyến Vôn - Ampe.',
+    realworld: 'Các thiết bị điện trong gia đình (đèn, quạt, tivi) được mắc song song vào mạng điện 220V để chúng hoạt động độc lập và nhận đúng hiệu điện thế 220V.',
+    conclusion: 'Cường độ dòng điện chạy qua dây dẫn tỉ lệ thuận với hiệu điện thế đặt vào hai đầu dây và tỉ lệ nghịch với điện trở của dây: I = U / R.',
+    question: 'Hai điện trở R1 = 10Ω và R2 = 15Ω mắc nối tiếp vào hiệu điện thế U = 50V. Tính cường độ dòng điện qua mạch.',
+    answer: 'Rtđ = R1 + R2 = 25Ω. Cường độ dòng điện I = U / Rtđ = 50 / 25 = 2A.',
+    defaultState: { circuitType: 'series', U: 12, R1: 10, R2: 20 }
+  },
+  {
+    id: 'K9-06', grade: '9', topic: 'Năng lượng điện & Công suất điện',
+    title: 'Năng lượng của dòng điện và công suất điện (Định luật Joule-Lenz)',
+    objective: 'Tính công của dòng điện A = U.I.t, công suất điện P = U.I và nhiệt lượng tỏa ra trên dây dẫn Q = I²Rt qua thí nghiệm nhiệt lượng kế đun nước.',
+    guide: 'Thay đổi hiệu điện thế U và công suất định mức thiết bị (220V) để quan sát độ sáng đèn, công suất tiêu thụ và tốc độ tăng nhiệt độ nước.',
+    realworld: 'Công tơ điện gia đình đo điện năng tiêu thụ theo đơn vị kilôoát giờ (1 kWh = 3.600.000 J).',
+    conclusion: 'Công suất điện của một đoạn mạch bằng tích hiệu điện thế giữa hai đầu đoạn mạch và cường độ dòng điện qua nó: P = U.I.',
+    question: 'Trên bóng đèn có ghi 220V - 60W. Nếu mắc bóng đèn vào hiệu điện thế 110V thì công suất tiêu thụ của đèn là bao nhiêu?',
+    answer: 'Khi hiệu điện thế giảm 2 lần (110V) thì công suất P = U²/R giảm 4 lần, chỉ còn 60 / 4 = 15W.',
+    defaultState: { voltage: 220, ratedP: 100 }
+  },
+  {
+    id: 'K9-07', grade: '9', topic: 'Cảm ứng điện từ & Dòng xoay chiều',
+    title: 'Cảm ứng điện từ, nguyên tắc tạo ra dòng điện xoay chiều & tác dụng',
+    objective: 'Quan sát mật độ đường sức từ xuyên qua tiết diện cuộn dây biến thiên tạo ra dòng điện cảm ứng và nguyên tắc máy phát điện xoay chiều hình sin.',
+    guide: 'Chọn chế độ Di chuyển nam châm qua cuộn dây (kéo thả hoặc tự động dao động) hoặc Máy phát điện xoay chiều quay khung dây trong từ trường.',
+    realworld: 'Tua-bin nhà máy thủy điện, nhiệt điện và điện gió đều làm quay rô-to nam châm trước stato cuộn dây để tạo ra dòng điện xoay chiều 50Hz.',
+    conclusion: 'Điều kiện xuất hiện dòng điện cảm ứng trong cuộn dây dẫn kín là số đường sức từ xuyên qua tiết diện của cuộn dây đó biến thiên (tăng hoặc giảm).',
+    question: 'Khi giữ nam châm đứng yên hoàn toàn bên trong lòng cuộn dây dẫn kín thì trong cuộn dây có dòng điện cảm ứng không? Vì sao?',
+    answer: 'Không có dòng điện cảm ứng vì số đường sức từ xuyên qua tiết diện cuộn dây không thay đổi (không biến thiên).',
+    defaultState: {
+      acMode: 'magnet_move',
+      magnetX: 190,
+      autoOscillate: false,
+      emSwitch: false,
+      emFlux: 0,
+      genSpeed: 2,
+      genAngle: 0
+    }
+  },
+  {
+    id: 'K9-08', grade: '9', topic: 'Năng lượng trên Trái Đất',
+    title: 'Vòng năng lượng trên Trái Đất, năng lượng hoá thạch & năng lượng tái tạo',
+    objective: 'Trình bày chu trình năng lượng Mặt Trời trên Trái Đất (quang hợp, vòng tuần hoàn nước, gió) và đánh giá ưu nhược điểm của năng lượng hóa thạch vs tái tạo.',
+    guide: 'Điều chỉnh tỉ trọng các nguồn phát điện (Điện Mặt Trời, Điện Gió, Thủy điện, Nhiệt điện hóa thạch) để quan sát lượng điện sạch và khí thải CO2.',
+    realworld: 'Chuyển dịch sang điện mặt trời và điện gió giúp giảm phát thải khí nhà kính, bảo vệ môi trường và phát triển bền vững.',
+    conclusion: 'Hầu hết các dạng năng lượng trên Trái Đất đều bắt nguồn từ Mặt Trời. Năng lượng tái tạo (Mặt Trời, gió, thủy triều, sinh khối) sạch và vô tận.',
+    question: 'Tại sao nói nguồn gốc của năng lượng gió, thủy năng và nhiên liệu hóa thạch đều bắt nguồn từ năng lượng Mặt Trời?',
+    answer: 'Mặt Trời làm nóng khí quyển sinh ra gió, làm bốc hơi nước tạo mưa cho thủy điện và giúp thực vật cổ đại quang hợp tạo than đá, dầu mỏ.',
+    defaultState: { solarShare: 35, windShare: 30, hydroShare: 20 }
+  }
+];
+
+// TRẠNG THÁI ỨNG DỤNG & DỤNG CỤ ĐO ẢO
+let currentExp = EXPERIMENTS.find(e => e.id === 'K9-04');
+let simState = JSON.parse(JSON.stringify(currentExp.defaultState));
+let dataRecords = [];
+let animTime = 0;
+let lastFrameTime = performance.now();
+
+const VirtualTools = {
+  ruler: { active: false, x: 160, y: 375, width: 320, height: 42, dragging: false, offsetX: 0, offsetY: 0 },
+  protractor: { active: false, x: 400, y: 260, radius: 115, dragging: false, offsetX: 0, offsetY: 0 },
+  stopwatch: { active: false, running: false, elapsed: 0 }
+};
+
+let canvasDrag = { active: false, target: null, centerX: 0 };
+
+const canvas = document.getElementById('sim-canvas');
+const ctx = canvas.getContext('2d');
+
+function showToast(msg) {
+  const box = document.getElementById('toast-box');
+  document.getElementById('toast-message').textContent = msg;
+  box.classList.remove('opacity-0', 'translate-y-2');
+  clearTimeout(box._timer);
+  box._timer = setTimeout(() => box.classList.add('opacity-0', 'translate-y-2'), 2400);
+}
+
+function resizeCanvas() {
+  const wrapper = document.getElementById('canvas-wrapper');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = wrapper.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeCanvas);
+
+// ÁP DỤNG MÀU SẮC PASTEL THEO TỪNG KHỐI LỚP
+function applyGradeTheme(grade) {
+  const theme = GRADE_THEMES[grade] || GRADE_THEMES['9'];
+  document.documentElement.style.setProperty('--accent-color', theme.accent);
+
+  const headerCard = document.getElementById('exp-header-card');
+  headerCard.style.backgroundColor = theme.bg;
+  headerCard.style.borderColor = theme.border;
+
+  const badge = document.getElementById('exp-badge');
+  badge.style.backgroundColor = theme.accent;
+
+  const pill = document.getElementById('exp-grade-pill');
+  pill.textContent = theme.name;
+  pill.className = `px-2.5 py-0.5 rounded-lg text-xs font-bold bg-white/85 border ${theme.pillText}`;
+
+  const ctrlCard = document.getElementById('controls-panel-card');
+  ctrlCard.style.backgroundColor = theme.bg;
+  ctrlCard.style.borderColor = theme.border;
+
+  const ctrlIcon = document.getElementById('controls-icon-box');
+  ctrlIcon.style.backgroundColor = theme.accent;
+}
+
+// RENDER DANH SÁCH 26 BÀI THÍ NGHIỆM Ở CỘT TRÁI
+function renderSidebar(filterGrade = 'all', searchText = '') {
+  const listEl = document.getElementById('experiment-list');
+  const query = searchText.trim().toLowerCase();
+
+  const filtered = EXPERIMENTS.filter(exp => {
+    const matchGrade = filterGrade === 'all' || exp.grade === filterGrade;
+    const matchText = !query ||
+      exp.id.toLowerCase().includes(query) ||
+      exp.title.toLowerCase().includes(query) ||
+      exp.topic.toLowerCase().includes(query) ||
+      exp.objective.toLowerCase().includes(query) ||
+      exp.realworld.toLowerCase().includes(query);
+    return matchGrade && matchText;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Không tìm thấy thí nghiệm phù hợp.</div>`;
+    return;
+  }
+
+  const activeStyles = {
+    '6': 'bg-emerald-50/95 border-emerald-300 shadow-2xs',
+    '7': 'bg-blue-50/95 border-blue-300 shadow-2xs',
+    '8': 'bg-amber-50/95 border-amber-300 shadow-2xs',
+    '9': 'bg-violet-50/95 border-violet-300 shadow-2xs'
+  };
+
+  listEl.innerHTML = filtered.map(exp => {
+    const isActive = exp.id === currentExp.id;
+    const t = GRADE_THEMES[exp.grade];
+    return `
+      <button onclick="selectExperiment('${exp.id}')"
+        class="w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 ${
+          isActive ? activeStyles[exp.grade] : 'bg-white border-transparent hover:bg-slate-50 hover:border-slate-200'
+        }">
+        <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold border shrink-0 mt-0.5 ${t.badgeBg}">${exp.id}</span>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs font-bold ${isActive ? 'text-slate-950' : 'text-slate-800'} line-clamp-2 leading-snug">${exp.title}</div>
+          <div class="text-[11px] text-slate-500 truncate mt-0.5">${exp.topic}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+window.selectExperiment = function(id) {
+  const found = EXPERIMENTS.find(e => e.id === id);
+  if (!found) return;
+  currentExp = found;
+  simState = JSON.parse(JSON.stringify(found.defaultState));
+  dataRecords = [];
+  renderDataTable();
+  applyGradeTheme(found.grade);
+
+  document.getElementById('exp-badge').textContent = found.id;
+  document.getElementById('exp-topic').textContent = `Chủ đề: ${found.topic}`;
+  document.getElementById('exp-title').textContent = found.title;
+  document.getElementById('card-objective').textContent = found.objective;
+  document.getElementById('card-guide').textContent = found.guide;
+  document.getElementById('card-realworld').textContent = found.realworld;
+  document.getElementById('card-conclusion').textContent = found.conclusion;
+  document.getElementById('card-answer').innerHTML = `<b>Câu hỏi:</b> ${found.question}<br><b class="text-violet-700">Đáp án:</b> ${found.answer}`;
+  document.getElementById('card-answer').classList.add('hidden');
+
+  const activeGradeBtn = document.querySelector('#header-grade-tabs .grade-tab.active');
+  const currentSearch = document.getElementById('sidebar-search-input').value || document.getElementById('header-search-input').value;
+  renderSidebar(activeGradeBtn ? activeGradeBtn.dataset.grade : 'all', currentSearch);
+  buildControlsForExperiment(found.id);
+
+  document.getElementById('sidebar-panel').classList.add('-translate-x-full');
+  document.getElementById('sidebar-backdrop').classList.add('hidden');
+};
+
+// --- TẠO BẢNG ĐIỀU KHIỂN ĐỘNG ---
+function sliderHTML(label, id, min, max, step, val, unit = '') {
+  return `
+    <div class="bg-white/80 p-2.5 rounded-xl border border-slate-200/70 space-y-1">
+      <div class="flex justify-between text-xs">
+        <span class="font-semibold text-slate-700">${label}</span>
+        <span id="val-${id}" class="font-mono-tech font-bold text-slate-900">${val}${unit}</span>
+      </div>
+      <input type="range" id="ctrl-${id}" min="${min}" max="${max}" step="${step}" value="${val}" class="w-full" />
+    </div>
+  `;
+}
+
+function toggleHTML(label, id, checked) {
+  return `
+    <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200/80 bg-white/85 hover:bg-white cursor-pointer text-xs shadow-2xs">
+      <span class="font-semibold text-slate-700">${label}</span>
+      <input type="checkbox" id="ctrl-${id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-violet-600 rounded cursor-pointer" />
+    </label>
+  `;
+}
+
+function buildControlsForExperiment(id) {
+  const c = document.getElementById('controls-container');
+  let html = '';
+
+  if (id === 'K9-04') {
+    html = `
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-800">1. Chọn hệ quang học (Thấu kính / Kính lúp / Mắt):</label>
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[
+            ['converging', '🔍 TK Hội tụ (Lồi)'],
+            ['diverging', '🔎 TK Phân kì (Lõm)'],
+            ['magnifier', '🔬 Kính lúp (d < f)'],
+            ['normal_eye', '👁️ Mắt bình thường'],
+            ['myopia', '👓 Mắt cận thị'],
+            ['hyperopia', '📖 Mắt lão thị']
+          ].map(([m, lbl]) => `
+            <button data-lensmode="${m}" class="lens-mode-btn py-2 px-2 rounded-xl text-xs font-bold border transition ${
+              simState.lensMode === m
+                ? 'bg-violet-600 text-white border-violet-600 shadow-2xs'
+                : 'bg-white/90 text-slate-700 border-slate-200 hover:bg-white'
+            }">${lbl}</button>
+          `).join('')}
+        </div>
+      </div>
+
+      ${(simState.lensMode === 'converging' || simState.lensMode === 'diverging' || simState.lensMode === 'magnifier') ? `
+        ${sliderHTML('Tiêu cự thấu kính (|f|)', 'f', 60, 165, 5, simState.f, ' cm')}
+        ${sliderHTML('Khoảng cách vật AB tới quang tâm O (d)', 'd', 30, 320, 2, simState.d, ' cm')}
+        ${sliderHTML('Chiều cao vật sáng AB (h)', 'hObj', 25, 85, 5, simState.hObj, ' cm')}
+
+        <div class="space-y-1.5 pt-0.5">
+          <div class="text-xs font-bold text-slate-800">2. Bật/tắt 3 tia sáng đặc biệt & Tiết diện kính:</div>
+          ${toggleHTML('🔴 Tia 1: // trục chính → ló qua F\'', 'showRay1', simState.showRay1)}
+          ${toggleHTML('🟢 Tia 2: Qua quang tâm O → truyền thẳng', 'showRay2', simState.showRay2)}
+          ${toggleHTML('🟠 Tia 3: Qua F → ló // trục chính', 'showRay3', simState.showRay3)}
+          ${toggleHTML('💎 Hiển thị tiết diện thủy tinh (Lồi / Lõm)', 'showLensGlass', simState.showLensGlass)}
+        </div>
+      ` : `
+        ${sliderHTML('Khoảng cách từ vật AB tới mắt (d)', 'd', 60, 300, 5, simState.d, ' cm')}
+        ${simState.lensMode !== 'normal_eye'
+          ? toggleHTML(simState.lensMode === 'myopia' ? '👓 Đeo kính cận (Thấu kính phân kì)' : '👓 Đeo kính lão (Thấu kính hội tụ)', 'wearGlasses', simState.wearGlasses)
+          : '<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold">Mắt bình thường tự điều tiết đưa ảnh rõ nét đúng trên võng mạc.</div>'
+        }
+      `}
+    `;
+  }
+  else if (id === 'K7-05') {
+    html = `
+      <div class="grid grid-cols-3 gap-1.5">
+        ${[['bar','NC Thẳng'],['horseshoe','NC Chữ U'],['solenoid','NC Điện']].map(([m,l]) => `
+          <button data-mag="${m}" class="mag-type-btn py-2 rounded-xl text-xs font-bold border ${simState.magnetType===m?'bg-blue-600 text-white border-blue-600':'bg-white text-slate-700 border-slate-200'}">${l}</button>
+        `).join('')}
+      </div>
+      ${simState.magnetType === 'solenoid' ? `
+        ${sliderHTML('Cường độ dòng điện (I)', 'current', 0, 5, 0.5, simState.current, ' A')}
+        ${sliderHTML('Số vòng dây ống dây (N)', 'turns', 6, 20, 2, simState.turns, ' vòng')}
+        <button id="btn-rev-current" class="w-full py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs hover:bg-amber-200">⇄ Đổi chiều dòng điện (Đổi cực N - S)</button>
+      ` : ''}
+      <p class="text-[11px] text-blue-900 bg-white/90 p-2.5 rounded-xl border border-blue-200">
+        🧭 Kéo thả kim la bàn trên màn hình để kiểm tra hướng đường sức từ (Ra Bắc N - Vào Nam S).
+      </p>
+    `;
+  }
+  else if (id === 'K8-07') {
+    html = `
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-slate-800">Chọn thiết bị điện tự động hóa:</label>
+        <div class="grid grid-cols-1 gap-1.5">
+          ${[
+            ['bell', '1. Chuông điện (Tự ngắt tiếp điểm)'],
+            ['fire', '2. Chuông báo cháy (Thanh lưỡng kim)'],
+            ['door', '3. Cửa trượt tự động (Cảm biến hồng ngoại)'],
+            ['rice', '4. Nồi cơm điện tự động (Rơ-le Curie 102°C)'],
+            ['iron', '5. Bàn là điện tự ngắt (Băng kép)']
+          ].map(([m, lbl]) => `
+            <button data-dev="${m}" class="dev-mode-btn py-2 px-3 rounded-xl text-xs font-bold border text-left transition ${
+              simState.device === m ? 'bg-amber-600 text-white border-amber-600' : 'bg-white/90 text-slate-700 border-slate-200 hover:bg-white'
+            }">${lbl}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    if (simState.device === 'bell') {
+      html += `<button id="btn-ring-bell" class="w-full py-3 rounded-xl font-extrabold text-xs shadow-xs ${simState.bellPressed ? 'bg-rose-600 text-white animate-pulse' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">${simState.bellPressed ? '🔔 ĐANG NHẤN NÚT CHUÔNG (Nhấn để thả)' : '👆 NHẤN GIỮ NÚT BẤM CHUÔNG ĐIỆN'}</button>`;
+    } else if (simState.device === 'fire') {
+      html += sliderHTML('Nhiệt độ môi trường gần cảm biến', 'fireTemp', 25, 120, 1, simState.fireTemp, ' °C');
+    } else if (simState.device === 'door') {
+      html += sliderHTML('Vị trí người đi tới cửa', 'doorPersonX', 60, 620, 5, Math.round(simState.doorPersonX), ' cm');
+      html += toggleHTML('🚶 Tự động cho người đi qua cửa liên tục', 'doorAutoWalk', simState.doorAutoWalk);
+    } else if (simState.device === 'rice') {
+      html += `<button id="btn-rice-cook" class="w-full py-2.5 rounded-xl font-bold text-xs ${simState.riceCooking ? 'bg-rose-600 text-white' : 'bg-amber-600 text-white'}">${simState.riceCooking ? '🔥 Đang nấu (COOK) - Đang đun sôi...' : '🍚 Gạt nút xuống chế độ NẤU (COOK)'}</button>`;
+      html += sliderHTML('Nhiệt độ đáy nồi (Điểm Curie = 102°C)', 'riceTemp', 28, 110, 1, Math.round(simState.riceTemp), ' °C');
+    } else if (simState.device === 'iron') {
+      html += toggleHTML('🔌 Cắm nguồn điện cho bàn là', 'ironPower', simState.ironPower);
+      html += sliderHTML('Núm chọn nhiệt độ ủi vải', 'ironSetTemp', 80, 210, 5, simState.ironSetTemp, ' °C');
+    }
+  }
+  else if (id === 'K9-07') {
+    html = `
+      <div class="grid grid-cols-1 gap-1.5">
+        ${[
+          ['magnet_move', '1. Di chuyển nam châm qua cuộn dây'],
+          ['electromagnet', '2. Đóng/ngắt mạch nam châm điện'],
+          ['generator', '3. Máy phát điện xoay chiều (Quay khung dây)']
+        ].map(([m, lbl]) => `
+          <button data-ac="${m}" class="ac-mode-btn py-2 px-3 rounded-xl text-xs font-bold border text-left ${simState.acMode===m?'bg-violet-600 text-white border-violet-600':'bg-white text-slate-700 border-slate-200'}">${lbl}</button>
+        `).join('')}
+      </div>
+      ${simState.acMode === 'magnet_move' ? `
+        ${sliderHTML('Vị trí thanh nam châm (Hoặc kéo trên hình)', 'magnetX', 110, 370, 2, Math.round(simState.magnetX), ' px')}
+        ${toggleHTML('🔄 Tự động đưa nam châm ra/vào liên tục', 'autoOscillate', simState.autoOscillate)}
+      ` : ''}
+      ${simState.acMode === 'electromagnet' ? `
+        <button id="btn-em-switch" class="w-full py-2.5 rounded-xl font-bold text-xs ${simState.emSwitch ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white'}">${simState.emSwitch ? '⚡ Công tắc K: ĐANG ĐÓNG (Nhấn ngắt)' : '🔌 Công tắc K: ĐANG NGẮT (Nhấn đóng)'}</button>
+      ` : ''}
+      ${simState.acMode === 'generator' ? sliderHTML('Tốc độ quay khung dây (Hz)', 'genSpeed', 0, 5, 0.5, simState.genSpeed, ' Hz') : ''}
+    `;
+  }
+  else {
+    html = buildOtherControls(id);
+  }
+
+  c.innerHTML = html;
+  attachControlListeners(id);
+}
+
+function buildOtherControls(id) {
+  switch (id) {
+    case 'K6-01':
+      return `
+        <div class="grid grid-cols-3 gap-1.5">
+          ${[['ruler','Thước kẻ'],['scale','Cân đồng hồ'],['thermo','Nhiệt kế']].map(([m,l]) => `<button data-k601="${m}" class="k601-btn py-2 rounded-xl text-xs font-bold border ${simState.mode===m?'bg-emerald-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.mode === 'ruler' ? sliderHTML('Chiều dài bút chì', 'itemLen', 3.0, 12.5, 0.1, simState.itemLen, ' cm') : ''}
+        ${simState.mode === 'scale' ? sliderHTML('Khối lượng túi quả', 'mass', 100, 950, 25, simState.mass, ' g') : ''}
+        ${simState.mode === 'thermo' ? sliderHTML('Nhiệt độ đo được', 'temp', 35.0, 41.5, 0.1, simState.temp, ' °C') : ''}
+        ${sliderHTML('Góc nhìn mắt (Kiểm tra thị sai)', 'eyeAngle', -30, 30, 2, simState.eyeAngle, '°')}
+      `;
+    case 'K6-02':
+      return `
+        ${sliderHTML('Số quả nặng treo (mỗi quả 50g)', 'masses', 0, 6, 1, simState.masses, ' quả')}
+        ${sliderHTML('Độ cứng lò xo k', 'stiffness', 25, 100, 5, simState.stiffness, ' N/m')}
+        ${toggleHTML('Hiển thị vectơ Trọng lực P & Đàn hồi Fđh', 'showVector', simState.showVector)}
+      `;
+    case 'K6-03':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['friction','Lực ma sát trượt'],['water','Lực cản của nước']].map(([m,l]) => `<button data-k603m="${m}" class="k603m-btn py-2 rounded-xl text-xs font-bold border ${simState.mode===m?'bg-emerald-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.mode === 'friction' ? `
+          <div class="grid grid-cols-3 gap-1.5">
+            ${[['ice','Băng trơn'],['wood','Gỗ nhẵn'],['sand','Mặt nhám']].map(([m,l]) => `<button data-surf="${m}" class="surf-btn py-1.5 rounded-xl text-xs font-bold border ${simState.surface===m?'bg-emerald-600 text-white':'bg-white'}">${l}</button>`).join('')}
+          </div>
+          ${sliderHTML('Lực kéo F tác dụng vào vật', 'pullForce', 0, 30, 1, simState.pullForce, ' N')}
+        ` : `<button id="btn-drop-water" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">💧 Thả lại hai viên bi (Không khí vs Nước)</button>`}
+      `;
+    case 'K6-04':
+      return `
+        <div class="grid grid-cols-3 gap-1.5">
+          ${[['solar','Mặt Trời'],['wind','Điện Gió'],['hydro','Thủy điện']].map(([m,l]) => `<button data-src="${m}" class="src-btn py-2 rounded-xl text-xs font-bold border ${simState.source===m?'bg-emerald-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${sliderHTML('Cường độ nguồn năng lượng', 'intensity', 0, 100, 5, simState.intensity, '%')}
+      `;
+    case 'K6-05':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['moon','Các pha Mặt Trăng'],['solar_sys','Hệ Mặt Trời & Ngân Hà']].map(([m,l]) => `<button data-sky="${m}" class="sky-btn py-2 rounded-xl text-xs font-bold border ${simState.skyMode===m?'bg-emerald-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${sliderHTML('Góc quay quỹ đạo', 'moonAngle', 0, 360, 5, Math.round(simState.moonAngle), '°')}
+        ${toggleHTML('Tự động chuyển động theo chu kỳ', 'autoPlay', simState.autoPlay)}
+      `;
+    case 'K7-01':
+      return `
+        ${sliderHTML('Tốc độ chặng 1 (0 - 5s)', 'v1', 5, 30, 1, simState.v1, ' m/s')}
+        ${sliderHTML('Tốc độ chặng 2 (5 - 10s)', 'v2', 0, 35, 1, simState.v2, ' m/s')}
+        <button id="btn-k701-run" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs">${simState.running ? '⏸ Tạm dừng xe' : '▶ Chạy xe & Vẽ đồ thị (s - t)'}</button>
+      `;
+    case 'K7-02':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['osc','Dao động ký sóng âm'],['echo','Phản xạ âm (Tiếng vang)']].map(([m,l]) => `<button data-sndm="${m}" class="sndm-btn py-2 rounded-xl text-xs font-bold border ${simState.soundMode===m?'bg-blue-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.soundMode === 'osc' ? `
+          ${sliderHTML('Tần số f (Độ cao trầm/bổng)', 'freq', 150, 900, 10, simState.freq, ' Hz')}
+          ${sliderHTML('Biên độ A (Độ to của âm)', 'amp', 10, 100, 5, simState.amp, '%')}
+          <button id="btn-play-sound" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs">🔊 Nghe âm thanh phát ra</button>
+        ` : sliderHTML('Khoảng cách tới vách đá phản xạ', 'wallDist', 5, 45, 1, simState.wallDist, ' m')}
+      `;
+    case 'K7-03':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['point','Nguồn sáng điểm'],['wide','Nguồn sáng rộng']].map(([m,l]) => `<button data-lt="${m}" class="lt-btn py-2 rounded-xl text-xs font-bold border ${simState.lightType===m?'bg-blue-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${sliderHTML('Vị trí vật cản sáng', 'objX', 200, 480, 5, simState.objX, ' px')}
+        ${sliderHTML('Bán kính vật cản', 'objR', 20, 70, 5, simState.objR, ' px')}
+      `;
+    case 'K7-04':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['law','Định luật phản xạ'],['image','Ảnh qua gương phẳng']].map(([m,l]) => `<button data-k704="${m}" class="k704-btn py-2 rounded-xl text-xs font-bold border ${simState.mode===m?'bg-blue-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.mode === 'law'
+          ? sliderHTML('Góc tới i (so với pháp tuyến N)', 'incidentAngle', 0, 80, 1, simState.incidentAngle, '°')
+          : sliderHTML('Khoảng cách từ vật AB đến gương', 'objDist', 50, 210, 5, simState.objDist, ' cm')
+        }
+      `;
+    case 'K8-01':
+      return `
+        ${sliderHTML('Khối lượng khối hộp chữ nhật', 'mass', 1, 10, 0.5, simState.mass, ' kg')}
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['flat','Đặt nằm ngang (S lớn)'],['upright','Đặt dựng đứng (S nhỏ)']].map(([m,l]) => `<button data-ori="${m}" class="ori-btn py-2 rounded-xl text-xs font-bold border ${simState.orientation===m?'bg-amber-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+      `;
+    case 'K8-02':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['tank','Áp suất chất lỏng'],['atm','Áp suất khí quyển']].map(([m,l]) => `<button data-liqm="${m}" class="liqm-btn py-2 rounded-xl text-xs font-bold border ${simState.liqMode===m?'bg-amber-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.liqMode === 'tank' ? `
+          <div class="grid grid-cols-3 gap-1.5">
+            ${[['water','Nước'],['oil','Dầu'],['mercury','Thủy ngân']].map(([m,l]) => `<button data-liq="${m}" class="liq-btn py-1.5 rounded-xl text-xs font-bold border ${simState.liquid===m?'bg-amber-600 text-white':'bg-white'}">${l}</button>`).join('')}
+          </div>
+          ${sliderHTML('Độ sâu đầu đo áp kế h', 'probeDepth', 10, 250, 5, simState.probeDepth, ' cm')}
+        ` : ''}
+      `;
+    case 'K8-03':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['wood','Gỗ (D=600)'],['plastic','Nhựa (D=900)'],['aluminum','Nhôm (D=2700)'],['iron','Sắt (D=7800)']].map(([m,l]) => `<button data-mat="${m}" class="mat-btn py-2 rounded-xl text-xs font-bold border ${simState.material===m?'bg-amber-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${sliderHTML('Tỉ lệ thể tích vật nhúng chìm', 'submerged', 0, 1, 0.05, simState.submerged, '')}
+      `;
+    case 'K8-04':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['balance','Cân bằng đòn bẩy'],['catapult','Máy bắn đá (Catapult)']].map(([m,l]) => `<button data-lvm="${m}" class="lvm-btn py-2 rounded-xl text-xs font-bold border ${simState.leverMode===m?'bg-amber-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.leverMode === 'balance' ? `
+          ${sliderHTML('Số quả nặng trái (F1)', 'leftMass', 1, 6, 1, simState.leftMass, ' quả')}
+          ${sliderHTML('Cánh tay đòn trái (d1)', 'leftDist', 1, 8, 1, simState.leftDist, ' vạch')}
+          ${sliderHTML('Số quả nặng phải (F2)', 'rightMass', 1, 6, 1, simState.rightMass, ' quả')}
+          ${sliderHTML('Cánh tay đòn phải (d2)', 'rightDist', 1, 8, 1, simState.rightDist, ' vạch')}
+        ` : `
+          ${sliderHTML('Góc bắn của cần máy bắn đá', 'catapultAngle', 25, 75, 5, simState.catapultAngle, '°')}
+          <button id="btn-fire-catapult" class="w-full py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs">🪨 Kích hoạt cần đòn bẩy bắn đá!</button>
+        `}
+      `;
+    case 'K8-05':
+      return `
+        <button id="btn-rub-rod" class="w-full py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs">⚡ Cọ xát thanh nhựa vào mảnh len (+Điện tích)</button>
+        ${sliderHTML('Đưa thanh nhựa lại gần quả cầu bấc', 'rodX', 150, 410, 5, simState.rodX, ' px')}
+      `;
+    case 'K8-06':
+      return `
+        ${toggleHTML('🔌 Đóng khóa K (Cho dòng điện chạy)', 'switchClosed', simState.switchClosed)}
+        ${sliderHTML('Hiệu điện thế nguồn pin (U)', 'voltage', 1.5, 12, 1.5, simState.voltage, ' V')}
+        ${toggleHTML('Hiển thị chiều chuyển động Electron tự do', 'showElectrons', simState.showElectrons)}
+      `;
+    case 'K8-08':
+      return `
+        <div class="grid grid-cols-1 gap-1.5">
+          ${[['railway','1. Khe hở đường ray xe lửa'],['bridge','2. Con lăn ở hai đầu cầu thép'],['bimetal','3. Băng kép (Đồng - Thép)']].map(([m,l]) => `<button data-tm="${m}" class="tm-mode-btn py-2 px-3 rounded-xl text-xs font-bold border text-left ${simState.thermalModel===m?'bg-amber-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${sliderHTML('Nhiệt độ môi trường', 'envTemp', 10, 65, 1, simState.envTemp, ' °C')}
+      `;
+    case 'K9-01':
+      return `
+        ${sliderHTML('Độ cao thả vật ban đầu (h)', 'startHeight', 20, 100, 5, simState.startHeight, ' m')}
+        ${toggleHTML('Bật ma sát (Cơ năng chuyển hóa nhiệt)', 'friction', simState.friction)}
+      `;
+    case 'K9-02':
+      return `
+        <div class="grid grid-cols-3 gap-1.5">
+          ${[['refract','Khúc xạ/PXTP'],['fiber','Sợi cáp quang'],['mirage','Ảo ảnh sa mạc']].map(([m,l]) => `<button data-optm="${m}" class="optm-btn py-2 rounded-xl text-xs font-bold border ${simState.optMode===m?'bg-violet-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.optMode !== 'mirage' ? sliderHTML('Góc tới tia sáng (i)', 'angle', 10, 82, 1, simState.angle, '°') : ''}
+      `;
+    case 'K9-03':
+      return `
+        <div class="grid grid-cols-2 gap-1.5">
+          ${[['prism','Lăng kính tán sắc'],['rainbow','Giải thích Cầu vồng']].map(([m,l]) => `<button data-pm="${m}" class="pm-btn py-2 rounded-xl text-xs font-bold border ${simState.prismMode===m?'bg-violet-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${simState.prismMode === 'prism' ? `
+          <div class="grid grid-cols-2 gap-1.5">
+            ${[['white','Ánh sáng trắng'],['red','Đơn sắc Đỏ'],['green','Đơn sắc Lục'],['violet','Đơn sắc Tím']].map(([m,l]) => `<button data-bm="${m}" class="bm-btn py-1.5 rounded-xl text-xs font-bold border ${simState.beamType===m?'bg-violet-600 text-white':'bg-white'}">${l}</button>`).join('')}
+          </div>
+        ` : ''}
+      `;
+    case 'K9-05':
+      return `
+        <div class="grid grid-cols-3 gap-1.5">
+          ${[['single','Đơn R1'],['series','Nối tiếp'],['parallel','Song song']].map(([m,l]) => `<button data-ct="${m}" class="ct-btn py-2 rounded-xl text-xs font-bold border ${simState.circuitType===m?'bg-violet-600 text-white':'bg-white'}">${l}</button>`).join('')}
+        </div>
+        ${sliderHTML('Hiệu điện thế U', 'U', 3, 24, 1, simState.U, ' V')}
+        ${sliderHTML('Điện trở R1', 'R1', 5, 50, 5, simState.R1, ' Ω')}
+        ${simState.circuitType !== 'single' ? sliderHTML('Điện trở R2', 'R2', 5, 50, 5, simState.R2, ' Ω') : ''}
+      `;
+    case 'K9-06':
+      return `
+        ${sliderHTML('Hiệu điện thế đặt vào thiết bị (U)', 'voltage', 110, 240, 10, simState.voltage, ' V')}
+        ${sliderHTML('Công suất định mức (ở 220V)', 'ratedP', 40, 200, 20, simState.ratedP, ' W')}
+      `;
+    case 'K9-08':
+      return `
+        ${sliderHTML('☀️ Điện Mặt Trời', 'solarShare', 0, 80, 5, simState.solarShare, '%')}
+        ${sliderHTML('💨 Điện Gió', 'windShare', 0, 80, 5, simState.windShare, '%')}
+        ${sliderHTML('💧 Thủy điện', 'hydroShare', 0, 60, 5, simState.hydroShare, '%')}
+      `;
+    default:
+      return '';
+  }
+}
+
+function attachControlListeners(id) {
+  document.querySelectorAll('#controls-container input[type="range"]').forEach(inp => {
+    const key = inp.id.replace('ctrl-', '');
+    inp.addEventListener('input', (e) => {
+      simState[key] = parseFloat(e.target.value);
+      const valSpan = document.getElementById(`val-${key}`);
+      if (valSpan) {
+        const suffix = valSpan.textContent.replace(/[-0-9.]/g, '');
+        valSpan.textContent = simState[key] + suffix;
+      }
+      if (id === 'K7-02' && (key === 'freq' || key === 'amp')) {
+        SoundEngine.playTone(simState.freq, simState.amp / 100);
+      }
+    });
+  });
+
+  document.querySelectorAll('#controls-container input[type="checkbox"]').forEach(chk => {
+    const key = chk.id.replace('ctrl-', '');
+    chk.addEventListener('change', (e) => { simState[key] = e.target.checked; });
+  });
+
+  document.querySelectorAll('.lens-mode-btn').forEach(btn => {
+    btn.onclick = () => {
+      simState.lensMode = btn.dataset.lensmode;
+      if (simState.lensMode === 'magnifier') simState.d = 65;
+      if (simState.lensMode === 'converging' && simState.d < 120) simState.d = 220;
+      buildControlsForExperiment('K9-04');
+    };
+  });
+
+  document.querySelectorAll('.mag-type-btn').forEach(b => b.onclick = () => { simState.magnetType = b.dataset.mag; buildControlsForExperiment('K7-05'); });
+  const revBtn = document.getElementById('btn-rev-current');
+  if (revBtn) revBtn.onclick = () => { simState.reversed = !simState.reversed; };
+
+  document.querySelectorAll('.dev-mode-btn').forEach(b => b.onclick = () => { simState.device = b.dataset.dev; buildControlsForExperiment('K8-07'); });
+  const bellBtn = document.getElementById('btn-ring-bell');
+  if (bellBtn) bellBtn.onclick = () => { simState.bellPressed = !simState.bellPressed; buildControlsForExperiment('K8-07'); };
+  const riceBtn = document.getElementById('btn-rice-cook');
+  if (riceBtn) riceBtn.onclick = () => {
+    if (!simState.riceCooking && simState.riceTemp >= 102) simState.riceTemp = 45;
+    simState.riceCooking = !simState.riceCooking;
+    buildControlsForExperiment('K8-07');
+  };
+
+  document.querySelectorAll('.ac-mode-btn').forEach(b => b.onclick = () => { simState.acMode = b.dataset.ac; buildControlsForExperiment('K9-07'); });
+  const emBtn = document.getElementById('btn-em-switch');
+  if (emBtn) emBtn.onclick = () => { simState.emSwitch = !simState.emSwitch; buildControlsForExperiment('K9-07'); };
+
+  // Nút phụ các bài còn lại
+  document.querySelectorAll('.k601-btn').forEach(b => b.onclick = () => { simState.mode = b.dataset.k601; buildControlsForExperiment('K6-01'); });
+  document.querySelectorAll('.k603m-btn').forEach(b => b.onclick = () => { simState.mode = b.dataset.k603m; simState.dropY = 60; buildControlsForExperiment('K6-03'); });
+  document.querySelectorAll('.surf-btn').forEach(b => b.onclick = () => { simState.surface = b.dataset.surf; simState.posX = 120; simState.velX = 0; buildControlsForExperiment('K6-03'); });
+  const dropW = document.getElementById('btn-drop-water');
+  if (dropW) dropW.onclick = () => { simState.dropY = 60; };
+  document.querySelectorAll('.src-btn').forEach(b => b.onclick = () => { simState.source = b.dataset.src; buildControlsForExperiment('K6-04'); });
+  document.querySelectorAll('.sky-btn').forEach(b => b.onclick = () => { simState.skyMode = b.dataset.sky; buildControlsForExperiment('K6-05'); });
+  const k701Run = document.getElementById('btn-k701-run');
+  if (k701Run) k701Run.onclick = () => {
+    if (simState.time >= 10) { simState.time = 0; simState.dist = 0; simState.history = [{t:0, s:0}]; }
+    simState.running = !simState.running;
+    buildControlsForExperiment('K7-01');
+  };
+  document.querySelectorAll('.sndm-btn').forEach(b => b.onclick = () => { simState.soundMode = b.dataset.sndm; buildControlsForExperiment('K7-02'); });
+  const playSnd = document.getElementById('btn-play-sound');
+  if (playSnd) playSnd.onclick = () => SoundEngine.playTone(simState.freq, simState.amp / 100);
+  document.querySelectorAll('.lt-btn').forEach(b => b.onclick = () => { simState.lightType = b.dataset.lt; buildControlsForExperiment('K7-03'); });
+  document.querySelectorAll('.k704-btn').forEach(b => b.onclick = () => { simState.mode = b.dataset.k704; buildControlsForExperiment('K7-04'); });
+  document.querySelectorAll('.ori-btn').forEach(b => b.onclick = () => { simState.orientation = b.dataset.ori; buildControlsForExperiment('K8-01'); });
+  document.querySelectorAll('.liqm-btn').forEach(b => b.onclick = () => { simState.liqMode = b.dataset.liqm; buildControlsForExperiment('K8-02'); });
+  document.querySelectorAll('.liq-btn').forEach(b => b.onclick = () => { simState.liquid = b.dataset.liq; buildControlsForExperiment('K8-02'); });
+  document.querySelectorAll('.mat-btn').forEach(b => b.onclick = () => { simState.material = b.dataset.mat; buildControlsForExperiment('K8-03'); });
+  document.querySelectorAll('.lvm-btn').forEach(b => b.onclick = () => { simState.leverMode = b.dataset.lvm; simState.launchT = 0; buildControlsForExperiment('K8-04'); });
+  const fireCat = document.getElementById('btn-fire-catapult');
+  if (fireCat) fireCat.onclick = () => { simState.launchT = 0.01; };
+  const rubBtn = document.getElementById('btn-rub-rod');
+  if (rubBtn) rubBtn.onclick = () => { simState.chargeLevel = Math.min(100, simState.chargeLevel + 25); showToast('Đã tăng điện tích âm trên thanh nhựa!'); };
+  document.querySelectorAll('.tm-mode-btn').forEach(b => b.onclick = () => { simState.thermalModel = b.dataset.tm; buildControlsForExperiment('K8-08'); });
+  document.querySelectorAll('.optm-btn').forEach(b => b.onclick = () => { simState.optMode = b.dataset.optm; buildControlsForExperiment('K9-02'); });
+  document.querySelectorAll('.pm-btn').forEach(b => b.onclick = () => { simState.prismMode = b.dataset.pm; buildControlsForExperiment('K9-03'); });
+  document.querySelectorAll('.bm-btn').forEach(b => b.onclick = () => { simState.beamType = b.dataset.bm; buildControlsForExperiment('K9-03'); });
+  document.querySelectorAll('.ct-btn').forEach(b => b.onclick = () => { simState.circuitType = b.dataset.ct; buildControlsForExperiment('K9-05'); });
+}
+
+// --- HÀM VẼ MŨI TÊN CHỈ HƯỚNG ---
+function drawArrow(ctx, x1, y1, x2, y2, color = '#2563eb', lineWidth = 2.5, headLen = 10) {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+  ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawMidArrow(ctx, x1, y1, x2, y2, color, size = 6.5) {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.translate(mx, my);
+  ctx.rotate(angle);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(size, 0);
+  ctx.lineTo(-size, -size * 0.65);
+  ctx.lineTo(-size, size * 0.65);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+// ============================================================================
+// BÀI K9-04: THẤU KÍNH HỘI TỤ, THẤU KÍNH PHÂN KÌ (3 TIA SÁNG ĐẶC BIỆT CHUẨN XÁC), KÍNH LÚP & MẮT
+// ============================================================================
+function renderK904(W, H) {
+  const ox = W * 0.5;
+  const oy = H * 0.52;
+  const mode = simState.lensMode;
+
+  if (mode === 'normal_eye' || mode === 'myopia' || mode === 'hyperopia') {
+    renderEyeModes(W, H, ox, oy, mode);
+    return;
+  }
+
+  const isConv = (mode === 'converging' || mode === 'magnifier');
+  const F_len = simState.f;
+  const fSigned = isConv ? F_len : -F_len;
+  const d = simState.d;
+  const h = simState.hObj;
+
+  // 1. Trục chính Δ (y = oy)
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(20, oy);
+  ctx.lineTo(W - 20, oy);
+  ctx.stroke();
+  ctx.fillStyle = '#475569';
+  ctx.font = 'bold 12px Inter';
+  ctx.fillText('Δ (Trục chính)', W - 108, oy - 8);
+
+  // 2. Vẽ tiết diện thủy tinh thực tế (Lồi cho TKHT, Lõm cho TKPK) & Ký hiệu quang học SGK
+  const lensHalfH = 155;
+  if (simState.showLensGlass) {
+    ctx.save();
+    if (isConv) {
+      // Thấu kính hội tụ: Phần giữa dày phình ra, rìa mỏng, tô xanh ngọc trong suốt
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy - lensHalfH);
+      ctx.quadraticCurveTo(ox + 28, oy, ox, oy + lensHalfH);
+      ctx.quadraticCurveTo(ox - 28, oy, ox, oy - lensHalfH);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      // Thấu kính phân kì: Phần giữa lõm mỏng, hai rìa dày, tô xanh chàm trong suốt
+      ctx.fillStyle = 'rgba(79, 70, 229, 0.16)';
+      ctx.strokeStyle = '#4f46e5';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(ox - 19, oy - lensHalfH);
+      ctx.lineTo(ox + 19, oy - lensHalfH);
+      ctx.quadraticCurveTo(ox + 5, oy, ox + 19, oy + lensHalfH);
+      ctx.lineTo(ox - 19, oy + lensHalfH);
+      ctx.quadraticCurveTo(ox - 5, oy, ox - 19, oy - lensHalfH);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Ký hiệu trục thấu kính chuẩn SGK
+  const lensColor = isConv ? '#059669' : '#4f46e5';
+  ctx.strokeStyle = lensColor;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(ox, oy - lensHalfH);
+  ctx.lineTo(ox, oy + lensHalfH);
+  ctx.stroke();
+
+  if (isConv) {
+    drawArrow(ctx, ox, oy - lensHalfH + 14, ox, oy - lensHalfH - 4, lensColor, 2.5, 9);
+    drawArrow(ctx, ox, oy + lensHalfH - 14, ox, oy + lensHalfH + 4, lensColor, 2.5, 9);
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(ox - 8, oy - lensHalfH - 6); ctx.lineTo(ox, oy - lensHalfH + 4); ctx.lineTo(ox + 8, oy - lensHalfH - 6);
+    ctx.moveTo(ox - 8, oy + lensHalfH + 6); ctx.lineTo(ox, oy + lensHalfH - 4); ctx.lineTo(ox + 8, oy + lensHalfH + 6);
+    ctx.stroke();
+  }
+
+  // 3. Quang tâm O và các tiêu điểm F, F', 2F, 2F'
+  const fObjX = isConv ? (ox - F_len) : (ox + F_len); // TKHT: F bên trái; TKPK: F bên phải
+  const fImgX = isConv ? (ox + F_len) : (ox - F_len); // TKHT: F' bên phải; TKPK: F' bên trái
+
+  const drawMarker = (px, py, label, color, dy = 18) => {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(px, py, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = 'bold 12px Inter';
+    ctx.fillText(label, px - 6, py + dy);
+  };
+
+  drawMarker(ox, oy, 'O', lensColor, 18);
+  drawMarker(fObjX, oy, 'F', '#d97706', 18);
+  drawMarker(fImgX, oy, "F'", '#dc2626', 18);
+  drawMarker(ox - 2 * F_len, oy, '2F', '#94a3b8', 18);
+  drawMarker(ox + 2 * F_len, oy, "2F'", '#94a3b8', 18);
+
+  // 4. Vật sáng AB đặt vuông góc trục chính phía trước thấu kính: A=(ox - d, oy), B=(ox - d, oy - h)
+  const xA = ox - d;
+  const yB = oy - h;
+  drawArrow(ctx, xA, oy, xA, yB, '#0f172a', 3.5, 11);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 13px Inter';
+  ctx.fillText('A', xA - 5, oy + 18);
+  ctx.fillText('B', xA - 5, yB - 9);
+
+  // 5. Tính toán vị trí và độ phóng đại ảnh A'B' theo công thức thấu kính: 1/f = 1/d + 1/d'
+  let dPrime = 0, k = 0, xA_prime = 0, yB_prime = 0;
+  let isVirtual = false, atInfinity = false;
+
+  if (isConv && Math.abs(d - F_len) < 1.5) {
+    atInfinity = true;
+  } else {
+    dPrime = (d * fSigned) / (d - fSigned);
+    k = -dPrime / d; // Nếu ảnh thật: d' > 0 => k < 0; Nếu ảnh ảo: d' < 0 => k > 0
+    xA_prime = ox + dPrime;
+    // HỆ TỌA ĐỘ CANVAS (y hướng xuống):
+    // B ở phía trên trục chính: yB = oy - h.
+    // Ảnh B': yB' = oy - k * h.
+    // Khi ảnh thật (k < 0): -k*h > 0 => yB' = oy + |k|*h > oy (NẰM BÊN DƯỚI TRỤC CHÍNH, NGƯỢC CHIỀU VỚI VẬT!)
+    // Khi ảnh ảo (k > 0): -k*h < 0 => yB' = oy - k*h < oy (NẰM BÊN TRÊN TRỤC CHÍNH, CÙNG CHIỀU VỚI VẬT!)
+    yB_prime = oy - k * h;
+    isVirtual = dPrime < 0;
+  }
+
+  // 6. VẼ ĐẦY ĐỦ 3 TIA SÁNG ĐẶC BIỆT TỪ ĐỈNH B(xA, yB)
+  // TIA 1 (ĐỎ): Tia tới song song trục chính -> Tia ló (hoặc đường kéo dài) đi qua F'(fImgX, oy)
+  if (simState.showRay1) {
+    const hitY1 = yB;
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(xA, yB); ctx.lineTo(ox, hitY1); ctx.stroke();
+    drawMidArrow(ctx, xA, yB, ox, hitY1, '#ef4444');
+
+    const slope1 = (oy - hitY1) / (fImgX - ox);
+    const endX1 = W - 20;
+    const endY1 = hitY1 + slope1 * (endX1 - ox);
+    ctx.beginPath(); ctx.moveTo(ox, hitY1); ctx.lineTo(endX1, endY1); ctx.stroke();
+    drawMidArrow(ctx, ox, hitY1, Math.min(endX1, ox + 170), hitY1 + slope1 * Math.min(endX1 - ox, 170), '#ef4444');
+
+    // Đường kéo dài nét đứt về phía trái nếu ảnh ảo / TKPK
+    if (isVirtual || !isConv || atInfinity) {
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.8)';
+      ctx.beginPath();
+      ctx.moveTo(ox, hitY1);
+      const targetBackX = (!atInfinity && isVirtual) ? Math.min(xA_prime, fImgX) : (fImgX - 30);
+      ctx.lineTo(targetBackX, hitY1 + slope1 * (targetBackX - ox));
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // TIA 2 (XANH LÁ): Tia tới đi qua quang tâm O(ox, oy) -> truyền thẳng không đổi hướng
+  if (simState.showRay2) {
+    const slope2 = (oy - yB) / (ox - xA);
+    const endX2 = W - 20;
+    const endY2 = oy + slope2 * (endX2 - ox);
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(xA, yB); ctx.lineTo(endX2, endY2); ctx.stroke();
+    drawMidArrow(ctx, xA, yB, ox, oy, '#10b981');
+    drawMidArrow(ctx, ox, oy, Math.min(endX2, ox + 170), oy + slope2 * Math.min(endX2 - ox, 170), '#10b981');
+
+    if (isVirtual && !atInfinity) {
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.8)';
+      ctx.beginPath();
+      ctx.moveTo(xA, yB);
+      ctx.lineTo(xA_prime, yB_prime);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // TIA 3 (CAM): Tia tới đi qua F (với TKHT) hoặc hướng tới F (với TKPK) -> Tia ló song song trục chính
+  if (simState.showRay3) {
+    const slope3 = (oy - yB) / (fObjX - xA);
+    const hitY3 = yB + slope3 * (ox - xA);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(xA, yB); ctx.lineTo(ox, hitY3); ctx.stroke();
+    drawMidArrow(ctx, xA, yB, ox, hitY3, '#f59e0b');
+
+    // Nếu là TKPK, vẽ nét đứt hướng từ thấu kính tới F ở bên phải
+    if (!isConv) {
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+      ctx.beginPath(); ctx.moveTo(ox, hitY3); ctx.lineTo(fObjX, oy); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Tia ló song song trục chính
+    ctx.beginPath(); ctx.moveTo(ox, hitY3); ctx.lineTo(W - 20, hitY3); ctx.stroke();
+    drawMidArrow(ctx, ox, hitY3, ox + 170, hitY3, '#f59e0b');
+
+    // Đường kéo dài nét đứt về phía trái qua B' khi tạo ảnh ảo
+    if (isVirtual && !atInfinity) {
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+      ctx.beginPath();
+      ctx.moveTo(ox, hitY3);
+      ctx.lineTo(xA_prime, hitY3); // hitY3 chính bằng yB_prime!
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // 7. VẼ ẢNH A'B' TẠI ĐÚNG GIAO ĐIỂM CỦA 3 TIA SÁNG
+  let summary = '';
+  if (atInfinity) {
+    summary = 'Vật đặt tại tiêu điểm F (d = f) → Chùm tia ló song song, ảnh ở vô cực.';
+    ctx.fillStyle = '#dc2626';
+    ctx.font = 'bold 13px Inter';
+    ctx.fillText('Chùm tia ló song song → Ảnh ở vô cực', ox + 35, oy - 95);
+  } else if (isVirtual) {
+    // ẢNH ẢO A'B': Cùng chiều (nằm bên trên trục chính, yB_prime < oy), vẽ bằng nét đứt màu tím
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    drawArrow(ctx, xA_prime, oy, xA_prime, yB_prime, '#7c3aed', 3.2, 10);
+    ctx.restore();
+
+    ctx.fillStyle = '#7c3aed';
+    ctx.beginPath(); ctx.arc(xA_prime, yB_prime, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.font = 'bold 13px Inter';
+    ctx.fillText("A'", xA_prime - 6, oy + 18);
+    ctx.fillText("B'", xA_prime - 6, yB_prime - 9);
+
+    const sizeDesc = Math.abs(k) > 1 ? 'Lớn hơn vật (Kính lúp)' : 'Nhỏ hơn vật';
+    summary = `ẢNH ẢO • Cùng chiều • ${sizeDesc} (|k| = ${Math.abs(k).toFixed(2)})`;
+  } else {
+    // ẢNH THẬT A'B': Ngược chiều với vật (nằm BÊN DƯỚI trục chính, yB_prime > oy), vẽ nét liền màu đỏ
+    drawArrow(ctx, xA_prime, oy, xA_prime, yB_prime, '#dc2626', 3.5, 11);
+
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.arc(xA_prime, yB_prime, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = 'bold 13px Inter';
+    ctx.fillText("A'", xA_prime - 6, oy - 8);
+    ctx.fillText("B'", xA_prime - 6, yB_prime + 18);
+
+    const sizeDesc = Math.abs(Math.abs(k) - 1) < 0.03
+      ? 'Bằng vật (d = 2f)'
+      : (Math.abs(k) > 1 ? 'Lớn hơn vật (f < d < 2f)' : 'Nhỏ hơn vật (d > 2f)');
+    summary = `ẢNH THẬT • Ngược chiều • ${sizeDesc} (|k| = ${Math.abs(k).toFixed(2)})`;
+  }
+
+  document.getElementById('live-readout').innerHTML = `
+    <span class="font-bold ${isConv ? 'text-emerald-700' : 'text-indigo-700'}">${isConv ? (mode === 'magnifier' ? 'Kính lúp (TKHT)' : 'Thấu kính hội tụ') : 'Thấu kính phân kì'}</span> |
+    <span>f = ${fSigned} cm</span> |
+    <span>d = ${d} cm</span> |
+    <span class="text-rose-600">${atInfinity ? "d' = ∞" : `d' = ${dPrime.toFixed(1)} cm`}</span>
+  `;
+  document.getElementById('formula-content').innerHTML = `
+    • Công thức thấu kính: 1/f = 1/d + 1/d' | Độ phóng đại: k = -d'/d<br>
+    • Đặc điểm ảnh A'B': <b class="text-slate-950">${summary}</b>
+  `;
+}
+
+// VẼ CÁC CHẾ ĐỘ MẮT (BÌNH THƯỜNG, CẬN THỊ, LÃO THỊ) TRONG BÀI K9-04
+function renderEyeModes(W, H, ox, oy, mode) {
+  const eyeX = ox + 115;
+  const eyeR = 68;
+  const objX = eyeX - 95 - simState.d;
+
+  ctx.strokeStyle = '#94a3b8';
+  ctx.beginPath(); ctx.moveTo(20, oy); ctx.lineTo(W - 20, oy); ctx.stroke();
+
+  drawArrow(ctx, objX, oy, objX, oy - 46, '#0f172a', 3, 10);
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter';
+  ctx.fillText('Vật AB', objX - 18, oy + 18);
+
+  // Nhãn cầu mắt
+  ctx.fillStyle = '#fffbeb';
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(eyeX, oy, eyeR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  // Võng mạc (V)
+  ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(eyeX, oy, eyeR - 2, -0.45, 0.45); ctx.stroke();
+  ctx.fillStyle = '#dc2626'; ctx.fillText('Võng mạc (V)', eyeX + eyeR + 8, oy + 4);
+
+  // Thể thủy tinh
+  const lensX = eyeX - eyeR + 14;
+  ctx.fillStyle = 'rgba(147, 197, 253, 0.75)'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(lensX, oy, 8, 28, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  const corrected = (mode === 'normal_eye') || simState.wearGlasses;
+  const glassX = lensX - 46;
+  if (mode !== 'normal_eye' && simState.wearGlasses) {
+    ctx.strokeStyle = mode === 'myopia' ? '#4f46e5' : '#059669';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(glassX, oy - 44); ctx.lineTo(glassX, oy + 44); ctx.stroke();
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.fillText(mode === 'myopia' ? 'Kính cận (TKPK)' : 'Kính lão (TKHT)', glassX - 45, oy - 54);
+  }
+
+  let focusX = eyeX + eyeR - 2;
+  if (!corrected) {
+    focusX = mode === 'myopia' ? eyeX + 18 : eyeX + eyeR + 42;
+  }
+
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(objX, oy - 46);
+  if (mode !== 'normal_eye' && simState.wearGlasses) {
+    ctx.lineTo(glassX, oy - 22);
+    ctx.lineTo(lensX, mode === 'myopia' ? oy - 26 : oy - 18);
+    ctx.lineTo(focusX, oy + 14);
+  } else {
+    ctx.lineTo(lensX, oy - 22);
+    ctx.lineTo(focusX, oy + 14);
+  }
+  ctx.stroke();
+
+  ctx.beginPath(); ctx.moveTo(objX, oy); ctx.lineTo(focusX, oy); ctx.stroke();
+
+  ctx.fillStyle = corrected ? '#10b981' : '#dc2626';
+  ctx.beginPath(); ctx.arc(focusX, oy + 7, 5, 0, Math.PI * 2); ctx.fill();
+
+  const statusText = mode === 'normal_eye'
+    ? 'MẮT BÌNH THƯỜNG: Ảnh hiện rõ nét đúng trên võng mạc!'
+    : (simState.wearGlasses
+        ? 'ĐÃ ĐEO KÍNH SỬA TẬT: Ảnh lùi/tiến về đúng võng mạc, nhìn rõ nét!'
+        : (mode === 'myopia' ? 'MẮT CẬN THỊ: Ảnh hiện TRƯỚC võng mạc (Nhìn mờ vật xa)' : 'MẮT LÃO THỊ: Ảnh hiện SAU võng mạc (Nhìn mờ vật gần)'));
+
+  document.getElementById('live-readout').innerHTML = `<span class="${corrected ? 'text-emerald-700' : 'text-rose-600'}">${statusText}</span>`;
+  document.getElementById('formula-content').innerHTML = `• Trạng thái mắt: <b>${statusText}</b>`;
+}
+
+// ============================================================================
+// CÁC BÀI THÍ NGHIỆM CÒN LẠI (ĐẦY ĐỦ 26 BÀI KHỐI 6, 7, 8, 9)
+// ============================================================================
+function renderK705(W, H) {
+  const cx = W * 0.5, cy = H * 0.5;
+  const type = simState.magnetType;
+  if (type === 'bar' || type === 'solenoid') {
+    const isRev = type === 'solenoid' && simState.reversed;
+    const strength = type === 'solenoid' ? (simState.current * simState.turns) / 24 : 1;
+    const numLoops = type === 'solenoid' ? Math.max(2, Math.round(strength * 6)) : 5;
+    if (strength > 0.05) {
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(60, cy); ctx.lineTo(W - 60, cy); ctx.stroke();
+      drawMidArrow(ctx, isRev ? W - 70 : cx + 100, cy, isRev ? cx + 100 : W - 70, cy, '#2563eb', 7);
+      drawMidArrow(ctx, isRev ? cx - 100 : 70, cy, isRev ? 70 : cx - 100, cy, '#2563eb', 7);
+      for (let i = 1; i <= numLoops; i++) {
+        const rx = 125 + i * 34, ry = 42 + i * 32;
+        ctx.strokeStyle = `rgba(37, 99, 235, ${0.85 - i * 0.09})`; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, 0, false); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI, false); ctx.stroke();
+        drawMidArrow(ctx, isRev ? cx - 15 : cx + 15, cy - ry, isRev ? cx + 15 : cx - 15, cy - ry, '#2563eb', 6);
+        drawMidArrow(ctx, isRev ? cx - 15 : cx + 15, cy + ry, isRev ? cx + 15 : cx - 15, cy + ry, '#2563eb', 6);
+      }
+    }
+    if (type === 'bar') {
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(cx - 110, cy - 26, 110, 52);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(cx, cy - 26, 110, 52);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(cx - 110, cy - 26, 220, 52);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Inter'; ctx.fillText('S', cx - 62, cy + 7); ctx.fillText('N', cx + 48, cy + 7);
+    } else {
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(cx - 115, cy - 20, 230, 40);
+      const stepW = 190 / simState.turns;
+      for (let t = 0; t < simState.turns; t++) {
+        const tx = cx - 95 + t * stepW;
+        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(tx, cy - 25); ctx.lineTo(tx + stepW * 0.5, cy + 25); ctx.stroke();
+      }
+      if (strength > 0.05) {
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px Inter';
+        ctx.fillText(isRev ? 'Cực N' : 'Cực S', cx - 155, cy - 30);
+        ctx.fillText(isRev ? 'Cực S' : 'Cực N', cx + 115, cy - 30);
+      }
+    }
+  } else {
+    const uX = cx - 120, uY = cy - 90;
+    ctx.lineWidth = 36;
+    ctx.strokeStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(uX + 220, uY + 30); ctx.lineTo(uX + 60, uY + 30); ctx.arc(uX + 60, cy, 60, -Math.PI/2, Math.PI, true); ctx.stroke();
+    ctx.strokeStyle = '#2563eb'; ctx.beginPath(); ctx.moveTo(uX, cy); ctx.arc(uX + 60, cy, 60, Math.PI, Math.PI/2, true); ctx.lineTo(uX + 220, uY + 150); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Inter'; ctx.fillText('N', uX + 195, uY + 36); ctx.fillText('S', uX + 195, uY + 156);
+    for (let x = uX + 80; x <= uX + 215; x += 26) drawArrow(ctx, x, uY + 48, x, uY + 132, '#2563eb', 2, 8);
+  }
+  const bx = simState.compassX, by = simState.compassY;
+  let angle = Math.PI / 2;
+  if (type !== 'horseshoe') {
+    const isRev = type === 'solenoid' && simState.reversed;
+    const nx = isRev ? cx - 110 : cx + 110, sx = isRev ? cx + 110 : cx - 110;
+    const rN = Math.hypot(bx - nx, by - cy) || 1, rS = Math.hypot(bx - sx, by - cy) || 1;
+    angle = Math.atan2((by - cy) / Math.pow(rN, 3) - (by - cy) / Math.pow(rS, 3), (bx - nx) / Math.pow(rN, 3) - (bx - sx) / Math.pow(rS, 3));
+  }
+  ctx.save(); ctx.translate(bx, by);
+  ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.rotate(angle);
+  ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(0, -5); ctx.lineTo(0, 5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(0, -5); ctx.lineTo(0, 5); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  document.getElementById('live-readout').innerHTML = `<span>Chiều đường sức từ: <b class="text-rose-600">Ra cực Bắc (N)</b> → <b class="text-blue-600">Vào cực Nam (S)</b></span>`;
+  document.getElementById('formula-content').innerHTML = `• Bên ngoài thanh nam châm, đường sức từ đi ra từ cực Bắc (N) và đi vào ở cực Nam (S).`;
+}
+
+function renderK807(W, H, dt) {
+  const dev = simState.device;
+  const cx = W * 0.5, cy = H * 0.5;
+  if (dev === 'bell') {
+    const attracted = simState.bellPressed && (Math.sin(animTime * 38) > 0);
+    if (attracted) SoundEngine.playBellStrike();
+    ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx + 150, cy - 30, 56, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.fillRect(cx - 40, cy - 60, 90, 22); ctx.fillRect(cx - 40, cy + 10, 90, 22); ctx.fillRect(cx - 40, cy - 60, 22, 92);
+    const plateX = attracted ? cx + 56 : cx + 76;
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx + 76, cy + 95); ctx.lineTo(plateX, cy - 30); ctx.stroke();
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(plateX + 18, cy - 30, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = attracted ? '#ef4444' : '#2563eb'; ctx.lineWidth = 2.5;
+    ctx.strokeRect(cx - 170, cy - 49, 290, 174);
+    document.getElementById('live-readout').innerHTML = `<span class="text-amber-800 font-bold">${simState.bellPressed ? (attracted ? '🔔 Nam châm hút búa gõ chuông → Làm HỞ tiếp điểm!' : '🔄 Lò xo bật về ĐÓNG tiếp điểm → Lặp lại liên tục!') : 'Công tắc mở: Chuông ngừng kêu.'}</span>`;
+    document.getElementById('formula-content').innerHTML = `• Chuông điện hoạt động dựa trên tác dụng từ của dòng điện kết hợp cơ cấu tự ngắt mạch cơ khí.`;
+  } else if (dev === 'fire') {
+    const temp = simState.fireTemp, triggered = temp >= 65;
+    if (triggered) SoundEngine.playFireAlarm();
+    const bend = Math.max(0, (temp - 25) * 0.72);
+    ctx.lineWidth = 7; ctx.strokeStyle = '#64748b';
+    ctx.beginPath(); ctx.moveTo(cx - 150, cy + 10); ctx.quadraticCurveTo(cx - 60, cy + 10, cx + 30, cy + 10 - bend); ctx.stroke();
+    ctx.strokeStyle = '#ea580c';
+    ctx.beginPath(); ctx.moveTo(cx - 150, cy + 17); ctx.quadraticCurveTo(cx - 60, cy + 17, cx + 30, cy + 17 - bend); ctx.stroke();
+    ctx.fillStyle = triggered ? '#dc2626' : '#0f172a'; ctx.beginPath(); ctx.arc(cx + 30, cy - 22, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = triggered && Math.sin(animTime * 16) > 0 ? '#ef4444' : '#cbd5e1';
+    ctx.beginPath(); ctx.arc(cx + 150, cy - 45, 24, 0, Math.PI * 2); ctx.fill();
+    document.getElementById('live-readout').innerHTML = triggered ? `<span class="text-rose-600 font-bold">🚨 BÁO CHÁY (${temp}°C ≥ 65°C): Thanh lưỡng kim cong chạm tiếp điểm!</span>` : `<span class="text-emerald-700">An toàn (${temp}°C < 65°C)</span>`;
+    document.getElementById('formula-content').innerHTML = `• Thanh lưỡng kim (Đồng - Thép) cong lên khi nóng chạm tiếp điểm đóng mạch báo cháy.`;
+  } else if (dev === 'door') {
+    if (simState.doorAutoWalk) {
+      simState.doorPersonX += dt * 110;
+      if (simState.doorPersonX > W - 60) simState.doorPersonX = 60;
+    }
+    const inZone = Math.abs(simState.doorPersonX - cx) < 125;
+    const openOffset = inZone ? 72 : 0;
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.strokeRect(cx - 150, cy - 90, 300, 180);
+    ctx.fillStyle = inZone ? 'rgba(239,68,68,0.22)' : 'rgba(16,185,129,0.15)';
+    ctx.beginPath(); ctx.moveTo(cx, cy - 90); ctx.lineTo(cx - 125, cy + 90); ctx.lineTo(cx + 125, cy + 90); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(56,189,248,0.45)'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2;
+    ctx.fillRect(cx - 75 - openOffset, cy - 88, 75, 176); ctx.strokeRect(cx - 75 - openOffset, cy - 88, 75, 176);
+    ctx.fillRect(cx + openOffset, cy - 88, 75, 176); ctx.strokeRect(cx + openOffset, cy - 88, 75, 176);
+    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(simState.doorPersonX, cy + 30, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.fillRect(simState.doorPersonX - 10, cy + 44, 20, 44);
+    document.getElementById('live-readout').innerHTML = inZone ? `<span class="text-rose-600 font-bold">📡 CẢM BIẾN HỒNG NGOẠI PHÁT HIỆN NGƯỜI → MỞ CỬA!</span>` : `<span>Cửa tự động ĐÓNG</span>`;
+    document.getElementById('formula-content').innerHTML = `• Cảm biến hồng ngoại kích hoạt rơ-le cấp điện cho động cơ mở cửa trượt.`;
+  } else if (dev === 'rice') {
+    if (simState.riceCooking) {
+      simState.riceTemp += dt * 14;
+      if (simState.riceTemp >= 103) { simState.riceTemp = 103; simState.riceCooking = false; showToast('Đạt 102°C (Điểm Curie): Nồi tự nhảy sang Ủ ẤM!'); }
+    }
+    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(cx - 110, cy - 100, 220, 110, [0, 0, 24, 24]); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = simState.riceCooking ? '#ef4444' : '#94a3b8'; ctx.fillRect(cx - 95, cy + 12, 190, 12);
+    ctx.fillStyle = simState.riceTemp >= 102 ? '#94a3b8' : '#dc2626'; ctx.fillRect(cx - 22, cy + 24, 44, 10);
+    document.getElementById('live-readout').innerHTML = `<span>Nhiệt độ đáy nồi: <b class="text-rose-600">${Math.round(simState.riceTemp)}°C</b> | Chế độ: <b>${simState.riceCooking ? 'NẤU (COOK)' : 'Ủ ẤM (WARM)'}</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Ở 102°C (điểm Curie), nam châm vĩnh cửu mất từ tính làm lò xo bật lẫy chuyển sang Ủ ấm.`;
+  } else {
+    if (simState.ironPower && simState.ironTemp < simState.ironSetTemp) simState.ironTemp += dt * 18;
+    else simState.ironTemp = Math.max(28, simState.ironTemp - dt * 10);
+    const isHeat = simState.ironPower && simState.ironTemp < simState.ironSetTemp - 2;
+    ctx.fillStyle = isHeat ? '#fca5a5' : '#cbd5e1'; ctx.fillRect(cx - 140, cy + 60, 280, 25);
+    const bendUp = Math.max(0, (simState.ironTemp - 30) * 0.25);
+    ctx.strokeStyle = '#d97706'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(cx - 100, cy + 25); ctx.quadraticCurveTo(cx, cy + 25, cx + 80, cy + 25 - bendUp); ctx.stroke();
+    document.getElementById('live-readout').innerHTML = `<span>Nhiệt độ đế bàn là: <b class="text-rose-600">${Math.round(simState.ironTemp)}°C</b> / ${simState.ironSetTemp}°C (${isHeat ? 'Đang đốt nóng' : 'Tự ngắt'})</span>`;
+    document.getElementById('formula-content').innerHTML = `• Băng kép cong lên đẩy hở tiếp điểm ngắt điện khi bàn là đạt nhiệt độ đặt.`;
+  }
+}
+
+let prevFlux907 = 0;
+function renderK907(W, H, dt) {
+  const cx = W * 0.56, cy = H * 0.48, mode = simState.acMode;
+  let fluxCount = 0, induced = 0;
+  if (mode === 'magnet_move') {
+    if (simState.autoOscillate) simState.magnetX = 235 + Math.sin(animTime * 2.6) * 115;
+    const mx = simState.magnetX, dist = Math.abs(cx - mx);
+    const rawFlux = 12 * Math.exp(-Math.pow(dist / 145, 2));
+    fluxCount = Math.round(rawFlux);
+    induced = Math.max(-1, Math.min(1, ((rawFlux - prevFlux907) / Math.max(0.016, dt)) / 14));
+    prevFlux907 = rawFlux;
+    for (let k = -3; k <= 3; k++) {
+      ctx.strokeStyle = 'rgba(124, 58, 237, 0.65)'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(mx + 65, cy + k * 7); ctx.quadraticCurveTo(mx + 140, cy + k * 7, mx + 230, cy + k * 15); ctx.stroke();
+    }
+    ctx.fillStyle = '#2563eb'; ctx.fillRect(mx - 65, cy - 24, 65, 48);
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(mx, cy - 24, 65, 48);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Inter'; ctx.fillText('S', mx - 38, cy + 6); ctx.fillText('N', mx + 26, cy + 6);
+  } else if (mode === 'electromagnet') {
+    const target = simState.emSwitch ? 10 : 0;
+    simState.emFlux += (target - simState.emFlux) * Math.min(1, dt * 5);
+    fluxCount = Math.round(simState.emFlux);
+    induced = Math.max(-1, Math.min(1, ((simState.emFlux - prevFlux907) / Math.max(0.016, dt)) / 12));
+    prevFlux907 = simState.emFlux;
+    ctx.fillStyle = '#64748b'; ctx.fillRect(cx - 220, cy - 20, 110, 40);
+    if (simState.emFlux > 0.3) {
+      for (let k = -2; k <= 2; k++) drawArrow(ctx, cx - 110, cy + k * 8, cx - 110 + simState.emFlux * 24, cy + k * 11, '#7c3aed', 2, 7);
+    }
+  } else {
+    simState.genAngle += simState.genSpeed * dt * 2.5;
+    fluxCount = Math.round(Math.abs(Math.cos(simState.genAngle)) * 10);
+    induced = Math.sin(simState.genAngle) * (simState.genSpeed / 3);
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(cx - 170, cy - 55, 45, 110);
+    ctx.fillStyle = '#2563eb'; ctx.fillRect(cx + 125, cy - 55, 45, 110);
+    const frameH = 48 * Math.max(0.15, Math.abs(Math.cos(simState.genAngle)));
+    ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4; ctx.strokeRect(cx - 55, cy - frameH, 110, frameH * 2);
+  }
+  if (mode !== 'generator') {
+    for (let i = 0; i < 6; i++) {
+      ctx.strokeStyle = '#b45309'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx - 35 + i * 14, cy, 12, 52, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  const gX = cx + 135, gY = cy - 95;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(gX, gY, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  drawArrow(ctx, gX, gY + 8, gX + Math.cos(-Math.PI/2 + induced*1.1)*26, gY + 8 + Math.sin(-Math.PI/2 + induced*1.1)*26, '#dc2626', 2.5, 7);
+  const isChg = Math.abs(induced) > 0.06;
+  document.getElementById('live-readout').innerHTML = `<span>Số đường sức từ qua cuộn dây: <b class="text-violet-700">${fluxCount}</b></span> | <span class="${isChg ? 'text-rose-600 font-bold' : 'text-slate-500'}">${isChg ? '⚡ ĐANG BIẾN THIÊN → CÓ DÒNG CẢM ỨNG!' : 'Không biến thiên → I = 0'}</span>`;
+  document.getElementById('formula-content').innerHTML = `• Số đường sức từ xuyên qua tiết diện cuộn dây biến thiên làm xuất hiện dòng điện cảm ứng.`;
+}
+
+function renderRemainingExperiments(id, W, H, dt) {
+  const cx = W * 0.5, cy = H * 0.5;
+  ctx.font = 'bold 13px Inter';
+  if (id === 'K6-01') {
+    const shift = simState.eyeAngle * 0.015;
+    if (simState.mode === 'ruler') {
+      const rx = 110, ry = cy + 20, pxPerCm = 36;
+      ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+      ctx.fillRect(rx, ry, 14 * pxPerCm, 45); ctx.strokeRect(rx, ry, 14 * pxPerCm, 45);
+      for (let i = 0; i <= 14; i++) {
+        ctx.beginPath(); ctx.moveTo(rx + i * pxPerCm, ry); ctx.lineTo(rx + i * pxPerCm, ry + 16); ctx.stroke();
+        ctx.fillStyle = '#78350f'; ctx.fillText(i, rx + i * pxPerCm - 4, ry + 32);
+      }
+      const lenPx = simState.itemLen * pxPerCm;
+      ctx.fillStyle = '#059669'; ctx.fillRect(rx, ry - 26, lenPx, 20);
+      const readVal = (simState.itemLen + shift).toFixed(2);
+      drawArrow(ctx, rx + lenPx + simState.eyeAngle * 1.5, ry - 95, rx + lenPx, ry - 5, '#dc2626', 2, 8);
+      document.getElementById('live-readout').innerHTML = `<span>Thực tế: <b>${simState.itemLen} cm</b> | Mắt đọc được: <b class="text-rose-600">${readVal} cm</b></span>`;
+    } else if (simState.mode === 'scale') {
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(cx, cy + 20, 85, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const readM = Math.round(simState.mass + simState.eyeAngle * 0.5);
+      const ang = -Math.PI / 2 + (readM / 1000) * Math.PI * 2;
+      drawArrow(ctx, cx, cy + 20, cx + Math.cos(ang)*68, cy + 20 + Math.sin(ang)*68, '#dc2626', 3, 9);
+      document.getElementById('live-readout').innerHTML = `<span>Khối lượng đo được: <b>${readM} g</b></span>`;
+    } else {
+      const readT = (simState.temp + shift * 0.4).toFixed(1);
+      ctx.fillStyle = '#f1f5f9'; ctx.strokeRect(140, cy - 18, 420, 36);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(150, cy - 6, Math.max(10, ((simState.temp - 35) / 7) * 380), 12);
+      document.getElementById('live-readout').innerHTML = `<span>Nhiệt độ đo được: <b class="text-rose-600">${readT} °C</b></span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Đặt mắt vuông góc với vạch chia (góc 0°) để loại bỏ sai số thị sai.`;
+  } else if (id === 'K6-02') {
+    const F = simState.masses * 0.5, dl = (F / simState.stiffness) * 350, yEnd = 150 + dl;
+    ctx.fillStyle = '#334155'; ctx.fillRect(cx - 80, 55, 160, 12);
+    ctx.strokeStyle = '#059669'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, 67);
+    for (let i = 1; i <= 12; i++) ctx.lineTo(cx + (i === 12 ? 0 : (i % 2 === 0 ? -16 : 16)), 67 + ((yEnd - 67) * i) / 12);
+    ctx.stroke();
+    for (let m = 0; m < simState.masses; m++) {
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(cx - 22, yEnd + m * 24, 44, 22); ctx.strokeRect(cx - 22, yEnd + m * 24, 44, 22);
+    }
+    if (simState.showVector && simState.masses > 0) {
+      drawArrow(ctx, cx + 45, yEnd, cx + 45, yEnd + F * 28, '#dc2626', 3, 9);
+      drawArrow(ctx, cx - 45, yEnd, cx - 45, yEnd - F * 28, '#059669', 3, 9);
+    }
+    const dlCm = ((F / simState.stiffness) * 100).toFixed(1);
+    document.getElementById('live-readout').innerHTML = `<span>Trọng lực P = <b>${F.toFixed(1)} N</b> | Độ dãn Δl = <b class="text-emerald-700">${dlCm} cm</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Định luật Hooke: Δl = P / k = ${dlCm} cm.`;
+  } else if (id === 'K6-03') {
+    if (simState.mode === 'friction') {
+      const mu = { ice: 0.05, wood: 0.25, sand: 0.55 }[simState.surface];
+      const fMax = mu * 30, fFric = Math.min(simState.pullForce, fMax);
+      if (simState.pullForce > fMax) { simState.velX += ((simState.pullForce - fMax) / 3) * dt * 25; simState.posX += simState.velX * dt; if (simState.posX > W - 140) simState.posX = 120; }
+      else simState.velX = 0;
+      ctx.fillStyle = simState.surface === 'ice' ? '#bae6fd' : (simState.surface === 'wood' ? '#fde68a' : '#d6d3d1');
+      ctx.fillRect(40, cy + 40, W - 80, 30);
+      ctx.fillStyle = '#059669'; ctx.fillRect(simState.posX, cy - 20, 80, 60);
+      drawArrow(ctx, simState.posX + 80, cy + 10, simState.posX + 80 + simState.pullForce * 4, cy + 10, '#2563eb', 3, 9);
+      drawArrow(ctx, simState.posX, cy + 35, simState.posX - fFric * 4, cy + 35, '#dc2626', 3, 9);
+      document.getElementById('live-readout').innerHTML = `<span>Lực kéo F = <b>${simState.pullForce} N</b> | Ma sát = <b class="text-rose-600">${fFric.toFixed(1)} N</b></span>`;
+    } else {
+      simState.dropY = Math.min(H - 70, simState.dropY + dt * 110);
+      const waterY = Math.min(H - 70, 60 + (simState.dropY - 60) * 0.45);
+      ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fillRect(cx + 20, 50, 180, H - 90);
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(cx - 90, simState.dropY, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 110, waterY, 16, 0, Math.PI * 2); ctx.fill();
+      document.getElementById('live-readout').innerHTML = `<span>Viên bi trong nước rơi chậm hơn do chịu <b>Lực cản của nước</b></span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Ma sát trượt xuất hiện khi vật trượt trên bề mặt; nước gây lực cản lớn hơn không khí.`;
+  } else if (id === 'K6-04') {
+    const pIn = simState.intensity * 10, eff = { hydro: 0.85, wind: 0.45, solar: 0.22 }[simState.source];
+    const pUse = Math.round(pIn * eff);
+    ctx.fillStyle = '#059669'; ctx.fillRect(80, cy - 40, 120, 80); ctx.fillStyle = '#fff'; ctx.fillText(simState.source.toUpperCase(), 110, cy + 5);
+    drawArrow(ctx, 205, cy, 340, cy, '#10b981', 4, 10);
+    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(400, cy, 45, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(`${pUse} W`, 380, cy + 5);
+    document.getElementById('live-readout').innerHTML = `<span>Có ích: <b class="text-emerald-700">${pUse} W</b> | Hao phí: <b class="text-rose-600">${pIn - pUse} W</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Hiệu suất chuyển hóa H = ${(eff*100).toFixed(0)}%.`;
+  } else if (id === 'K6-05') {
+    if (simState.autoPlay) simState.moonAngle = (simState.moonAngle + dt * 35) % 360;
+    const rad = (simState.moonAngle * Math.PI) / 180;
+    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(85, cy, 42, 0, Math.PI * 2); ctx.fill();
+    if (simState.skyMode === 'moon') {
+      ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(cx, cy, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(cx, cy, 125, 0, Math.PI * 2); ctx.stroke();
+      const mx = cx + Math.cos(rad) * 125, my = cy - Math.sin(rad) * 125;
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(mx, my, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(mx, my, 14, Math.PI/2, -Math.PI/2); ctx.fill();
+    } else {
+      [55, 85, 118, 152, 195].forEach((r, idx) => {
+        ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        const a = rad * (1.8 - idx * 0.25);
+        ctx.fillStyle = ['#94a3b8','#f59e0b','#2563eb','#ef4444','#d97706'][idx];
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a)*r, cy + Math.sin(a)*r, 6 + idx, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    document.getElementById('live-readout').innerHTML = `<span>Góc quỹ đạo: <b>${Math.round(simState.moonAngle)}°</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• 8 hành tinh quay quanh Mặt Trời theo thứ tự: Thủy, Kim, Trái Đất, Hỏa, Mộc, Thổ, Thiên Vương, Hải Vương.`;
+  } else if (id === 'K7-01') {
+    if (simState.running && simState.time < 10) {
+      simState.time = Math.min(10, simState.time + dt);
+      simState.dist += (simState.time <= 5 ? simState.v1 : simState.v2) * dt;
+      simState.history.push({ t: simState.time, s: simState.dist });
+    }
+    const gx = 90, gy = H - 70, gw = W - 150, gh = H - 140;
+    drawArrow(ctx, gx, gy, gx + gw, gy, '#0f172a', 2, 8); drawArrow(ctx, gx, gy, gx, gy - gh, '#0f172a', 2, 8);
+    ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3; ctx.beginPath();
+    simState.history.forEach((pt, idx) => {
+      const px = gx + (pt.t / 10) * (gw - 30), py = gy - (pt.s / 320) * (gh - 20);
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    document.getElementById('live-readout').innerHTML = `<span>t = <b>${simState.time.toFixed(1)} s</b> | s = <b class="text-blue-700">${simState.dist.toFixed(1)} m</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Tốc độ v = s / t.`;
+  } else if (id === 'K7-02') {
+    if (simState.soundMode === 'osc') {
+      ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3; ctx.beginPath();
+      for (let x = 40; x < W - 40; x += 3) {
+        const y = cy + Math.sin((x * simState.freq) / 4500 - animTime * 12) * (simState.amp * 1.1);
+        if (x === 40) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      document.getElementById('live-readout').innerHTML = `<span>Tần số f = <b>${simState.freq} Hz</b> | Biên độ A = <b>${simState.amp}%</b></span>`;
+    } else {
+      const tEcho = (2 * simState.wallDist) / 340;
+      ctx.fillStyle = '#64748b'; ctx.fillRect(W - 90, cy - 90, 30, 180);
+      drawArrow(ctx, 100, cy - 15, W - 95, cy - 15, '#2563eb', 2.5, 9);
+      drawArrow(ctx, W - 95, cy + 15, 100, cy + 15, '#f59e0b', 2.5, 9);
+      document.getElementById('live-readout').innerHTML = `<span>Khoảng cách d = <b>${simState.wallDist} m</b> | Thời gian phản xạ = <b>${tEcho.toFixed(3)} s</b> (${tEcho >= 1/15 ? 'Có tiếng vang!' : 'Chưa có tiếng vang'})</span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Tần số quyết định độ cao; Biên độ quyết định độ to; Tiếng vang nghe được khi d ≥ 11,35 m.`;
+  } else if (id === 'K7-03') {
+    const lx = 80, sx = W - 80, ox = simState.objX, r = simState.objR, srcSpread = simState.lightType === 'wide' ? 32 : 0;
+    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(lx, cy, srcSpread || 8, 0, Math.PI * 2); ctx.fill();
+    const rUmbra = Math.max(0, r * (sx - lx) / (ox - lx) - srcSpread * (sx - ox) / (ox - lx));
+    const rPenumbra = r * (sx - lx) / (ox - lx) + srcSpread * (sx - ox) / (ox - lx);
+    ctx.fillStyle = 'rgba(100,116,139,0.35)'; ctx.fillRect(sx - 10, cy - rPenumbra, 16, rPenumbra * 2);
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(sx - 10, cy - rUmbra, 16, rUmbra * 2);
+    ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(ox, cy, r, 0, Math.PI * 2); ctx.fill();
+    document.getElementById('live-readout').innerHTML = `<span>Chế độ: <b>${simState.lightType === 'wide' ? 'Nguồn sáng rộng' : 'Nguồn sáng điểm'}</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Ánh sáng truyền thẳng tạo vùng tối và vùng nửa tối phía sau vật cản.`;
+  } else if (id === 'K7-04') {
+    ctx.fillStyle = '#38bdf8'; ctx.fillRect(cx - 180, cy, 360, 8);
+    if (simState.mode === 'law') {
+      const rad = (simState.incidentAngle * Math.PI) / 180;
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - 170); ctx.stroke(); ctx.setLineDash([]);
+      drawArrow(ctx, cx - Math.sin(rad)*170, cy - Math.cos(rad)*170, cx, cy, '#dc2626', 2.5, 9);
+      drawArrow(ctx, cx, cy, cx + Math.sin(rad)*170, cy - Math.cos(rad)*170, '#10b981', 2.5, 9);
+      document.getElementById('live-readout').innerHTML = `<span>Góc tới i = <b>${simState.incidentAngle}°</b> | Góc phản xạ i' = <b>${simState.incidentAngle}°</b></span>`;
+    } else {
+      const d = simState.objDist;
+      drawArrow(ctx, cx - 50, cy - d, cx + 50, cy - d, '#2563eb', 3, 9);
+      ctx.setLineDash([5, 5]); drawArrow(ctx, cx - 50, cy + d, cx + 50, cy + d, '#7c3aed', 3, 9); ctx.setLineDash([]);
+      document.getElementById('live-readout').innerHTML = `<span>Khoảng cách vật = <b>${d} cm</b> | Khoảng cách ảnh ảo = <b>${d} cm</b></span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Định luật phản xạ ánh sáng: i' = i.`;
+  } else if (id === 'K8-01') {
+    const F = simState.mass * 10, S = simState.orientation === 'flat' ? 0.04 : 0.01, p = F / S, sink = Math.min(45, p / 250);
+    ctx.fillStyle = '#fde68a'; ctx.fillRect(cx - 160, cy + 40, 320, 60);
+    const bw = simState.orientation === 'flat' ? 140 : 60, bh = simState.orientation === 'flat' ? 60 : 140;
+    ctx.fillStyle = '#d97706'; ctx.fillRect(cx - bw/2, cy + 40 - bh + sink, bw, bh);
+    document.getElementById('live-readout').innerHTML = `<span>p = F / S = <b>${p} Pa</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Áp suất p = F / S = ${F} / ${S} = ${p} Pa.`;
+  } else if (id === 'K8-02') {
+    if (simState.liqMode === 'tank') {
+      const dMap = { water: 10000, oil: 8000, mercury: 136000 }, h = simState.probeDepth / 100, p = Math.round(dMap[simState.liquid] * h);
+      ctx.fillStyle = 'rgba(56,189,248,0.35)'; ctx.fillRect(cx - 130, cy - 110, 260, 260); ctx.strokeRect(cx - 130, cy - 110, 260, 260);
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(cx, cy - 110 + simState.probeDepth, 10, 0, Math.PI * 2); ctx.fill();
+      document.getElementById('live-readout').innerHTML = `<span>Độ sâu h = <b>${h.toFixed(2)} m</b> | Áp suất p = <b>${p.toLocaleString()} Pa</b></span>`;
+    } else {
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(cx - 50, cy - 60, 100, 110);
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(cx - 55, cy + 50, 110, 8);
+      drawArrow(ctx, cx, cy + 100, cx, cy + 60, '#dc2626', 3, 9);
+      document.getElementById('live-readout').innerHTML = `<span>Áp suất khí quyển (1 atm ≈ 101.325 Pa) đẩy giữ tờ giấy không cho nước chảy ra!</span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Áp suất chất lỏng p = d.h.`;
+  } else if (id === 'K8-03') {
+    const dObj = { wood: 600, plastic: 900, aluminum: 2700, iron: 7800 }[simState.material], P = dObj * 0.01, FA = 10 * simState.submerged;
+    ctx.fillStyle = 'rgba(56,189,248,0.35)'; ctx.fillRect(cx - 120, cy - 20, 240, 170);
+    ctx.fillStyle = '#d97706'; ctx.fillRect(cx - 35, cy - 75 + simState.submerged * 85, 70, 70);
+    document.getElementById('live-readout').innerHTML = `<span>Trọng lượng P = <b>${P.toFixed(1)} N</b> | Lực đẩy FA = <b>${FA.toFixed(1)} N</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Lực đẩy Archimedes FA = d.V = ${FA.toFixed(1)} N.`;
+  } else if (id === 'K8-04') {
+    if (simState.leverMode === 'balance') {
+      const M1 = simState.leftMass * simState.leftDist, M2 = simState.rightMass * simState.rightDist;
+      const tilt = Math.max(-0.35, Math.min(0.35, (M2 - M1) * 0.03));
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt);
+      ctx.fillStyle = '#334155'; ctx.fillRect(-220, -5, 440, 10);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(-simState.leftDist * 25 - 15, 5, 30, simState.leftMass * 12);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(simState.rightDist * 25 - 15, 5, 30, simState.rightMass * 12);
+      ctx.restore();
+      document.getElementById('live-readout').innerHTML = `<span>M1 = <b>${M1}</b> | M2 = <b>${M2}</b> → <b>${M1 === M2 ? '⚖️ CÂN BẰNG' : 'Chưa cân bằng'}</b></span>`;
+    } else {
+      if (simState.launchT > 0) simState.launchT += dt * 1.4;
+      const t = simState.launchT, rad = (simState.catapultAngle * Math.PI) / 180;
+      const sx = 140 + Math.cos(rad) * 260 * t, sy = (cy + 40) - Math.sin(rad) * 260 * t + 140 * t * t;
+      ctx.fillStyle = '#78350f'; ctx.fillRect(100, cy + 40, 80, 20);
+      ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(Math.min(W - 40, sx), Math.min(cy + 40, sy), 12, 0, Math.PI * 2); ctx.fill();
+      document.getElementById('live-readout').innerHTML = `<span>Máy bắn đá ứng dụng đòn bẩy: Góc phóng = <b>${simState.catapultAngle}°</b></span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Quy tắc cân bằng đòn bẩy: F1.d1 = F2.d2.`;
+  } else if (id === 'K8-05') {
+    const attract = Math.max(0, (simState.chargeLevel / 100) * (1 - Math.abs(450 - simState.rodX) / 320));
+    const ballX = 460 - attract * 65;
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(simState.rodX - 100, cy - 12, 140, 24);
+    ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(460, 60); ctx.lineTo(ballX, cy); ctx.stroke();
+    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(ballX, cy, 16, 0, Math.PI * 2); ctx.fill();
+    document.getElementById('live-readout').innerHTML = `<span>Mức nhiễm điện âm: <b>${simState.chargeLevel}%</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Vật nhiễm điện hút các vật nhẹ.`;
+  } else if (id === 'K8-06') {
+    const I = simState.switchClosed ? (simState.voltage / 10) : 0;
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.strokeRect(cx - 160, cy - 80, 320, 160);
+    ctx.fillStyle = simState.switchClosed ? '#fde047' : '#e2e8f0';
+    ctx.beginPath(); ctx.arc(cx + 160, cy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    document.getElementById('live-readout').innerHTML = `<span>Vôn kế U = <b>${simState.voltage} V</b> | Ampe kế I = <b>${I.toFixed(2)} A</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Ampe kế mắc nối tiếp đo I; Vôn kế mắc song song đo U.`;
+  } else if (id === 'K8-08') {
+    const temp = simState.envTemp, expand = (temp - 10) * 0.45;
+    if (simState.thermalModel === 'railway') {
+      const gap = Math.max(2, 26 - expand);
+      ctx.fillStyle = '#475569'; ctx.fillRect(40, cy - 18, cx - 40 - gap / 2, 36); ctx.fillRect(cx + gap / 2, cy - 18, W - 40 - (cx + gap / 2), 36);
+      ctx.fillStyle = '#0f172a'; ctx.fillText(`Khe hở đường ray: ${gap.toFixed(1)} mm`, cx - 85, cy - 35);
+    } else if (simState.thermalModel === 'bridge') {
+      const bLen = 340 + expand * 1.4, lX = cx - 180;
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(lX - 30, cy + 20, 70, 90); ctx.fillRect(cx + 130, cy + 20, 80, 90);
+      ctx.fillStyle = '#d97706'; ctx.fillRect(lX, cy - 22, bLen, 32);
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(lX + bLen - 15, cy + 15, 6, 0, Math.PI * 2); ctx.fill();
+    } else {
+      const curve = (temp - 20) * 1.1;
+      ctx.lineWidth = 8; ctx.strokeStyle = '#64748b'; ctx.beginPath(); ctx.moveTo(cx - 140, cy); ctx.quadraticCurveTo(cx, cy, cx + 140, cy - curve); ctx.stroke();
+      ctx.strokeStyle = '#ea580c'; ctx.beginPath(); ctx.moveTo(cx - 140, cy + 8); ctx.quadraticCurveTo(cx, cy + 8, cx + 140, cy + 8 - curve); ctx.stroke();
+    }
+    document.getElementById('live-readout').innerHTML = `<span>Nhiệt độ môi trường: <b>${temp}°C</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Chất rắn nở ra khi nóng lên và co lại khi lạnh đi.`;
+  } else if (id === 'K9-01') {
+    const hMax = simState.startHeight, pos = (Math.sin(animTime * 2.2) + 1) / 2, hCur = hMax * pos;
+    const Wt = 20 * hCur, Wd = 20 * (hMax - hCur);
+    ctx.fillStyle = '#7c3aed'; ctx.fillRect(150, H - 60 - Wt * 0.15, 50, Wt * 0.15);
+    ctx.fillStyle = '#10b981'; ctx.fillRect(240, H - 60 - Wd * 0.15, 50, Wd * 0.15);
+    ctx.fillStyle = '#0f172a'; ctx.fillText('Wt', 165, H - 40); ctx.fillText('Wđ', 255, H - 40);
+    document.getElementById('live-readout').innerHTML = `<span>Wt = <b>${Math.round(Wt)} J</b> | Wđ = <b>${Math.round(Wd)} J</b> | Cơ năng = <b>${Math.round(Wt + Wd)} J</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Cơ năng W = Wđ + Wt = const.`;
+  } else if (id === 'K9-02') {
+    if (simState.optMode === 'fiber') {
+      ctx.fillStyle = 'rgba(124, 58, 237, 0.15)'; ctx.fillRect(50, cy - 45, W - 100, 90);
+      ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3; ctx.strokeRect(50, cy - 45, W - 100, 90);
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(50, cy);
+      for (let x = 50; x < W - 50; x += 90) { ctx.lineTo(x + 45, cy - 42); ctx.lineTo(x + 90, cy + 42); }
+      ctx.stroke();
+      document.getElementById('live-readout').innerHTML = `<span class="text-violet-700 font-bold">🌐 Sợi cáp quang: Tia laser phản xạ toàn phần liên tiếp trong lõi!</span>`;
+    } else if (simState.optMode === 'mirage') {
+      ctx.fillStyle = '#fde68a'; ctx.fillRect(40, cy + 50, W - 80, 60);
+      ctx.fillStyle = '#059669'; ctx.beginPath(); ctx.arc(140, cy - 20, 35, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(140, cy - 20); ctx.quadraticCurveTo(cx, cy + 65, W - 120, cy + 10); ctx.stroke();
+      document.getElementById('live-readout').innerHTML = `<span class="text-amber-700 font-bold">🏜️ Hiện tượng Ảo ảnh: Tia sáng bị uốn cong qua các lớp không khí nóng gần mặt đất!</span>`;
+    } else {
+      const iRad = (simState.angle * Math.PI) / 180, sinR = 1.33 * Math.sin(iRad), tir = sinR >= 1;
+      ctx.fillStyle = 'rgba(56,189,248,0.22)'; ctx.fillRect(40, cy, W - 80, H - cy - 20);
+      drawArrow(ctx, cx - Math.sin(iRad)*150, cy - Math.cos(iRad)*150, cx, cy, '#dc2626', 2.5, 9);
+      if (tir) drawArrow(ctx, cx, cy, cx + Math.sin(iRad)*150, cy - Math.cos(iRad)*150, '#f59e0b', 2.5, 9);
+      else { const rRad = Math.asin(sinR); drawArrow(ctx, cx, cy, cx + Math.sin(rRad)*150, cy + Math.cos(rRad)*150, '#10b981', 2.5, 9); }
+      document.getElementById('live-readout').innerHTML = tir ? `<span class="text-rose-600 font-bold">⚡ PHẢN XẠ TOÀN PHẦN (i = ${simState.angle}°)</span>` : `<span>Góc tới i = <b>${simState.angle}°</b></span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Định luật khúc xạ: n1.sin(i) = n2.sin(r).`;
+  } else if (id === 'K9-03') {
+    if (simState.prismMode === 'prism') {
+      ctx.fillStyle = 'rgba(124,58,237,0.14)'; ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx, cy - 110); ctx.lineTo(cx - 110, cy + 90); ctx.lineTo(cx + 110, cy + 90); ctx.closePath(); ctx.fill(); ctx.stroke();
+      drawArrow(ctx, 80, cy + 20, cx - 45, cy - 10, '#334155', 3, 9);
+      const cols = simState.beamType === 'white' ? ['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6'] : [simState.beamType === 'red' ? '#ef4444' : (simState.beamType === 'green' ? '#22c55e' : '#8b5cf6')];
+      cols.forEach((col, idx) => { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 45, cy - 10); ctx.lineTo(cx + 45, cy - 5 + idx * 5); ctx.lineTo(W - 60, cy + 20 + idx * 16); ctx.stroke(); });
+      document.getElementById('live-readout').innerHTML = `<span>Tán sắc ánh sáng trắng qua lăng kính (Đỏ lệch ít nhất, Tím lệch nhiều nhất)</span>`;
+    } else {
+      ctx.fillStyle = 'rgba(56,189,248,0.25)'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, 85, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      drawArrow(ctx, 70, cy - 45, cx - 72, cy - 45, '#f59e0b', 3, 9);
+      ctx.strokeStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(cx - 72, cy - 45); ctx.lineTo(cx + 84, cy); ctx.lineTo(cx - 60, cy + 60); ctx.lineTo(80, cy + 115); ctx.stroke();
+      ctx.strokeStyle = '#8b5cf6'; ctx.beginPath(); ctx.moveTo(cx - 72, cy - 45); ctx.lineTo(cx + 84, cy); ctx.lineTo(cx - 55, cy + 65); ctx.lineTo(80, cy + 102); ctx.stroke();
+      document.getElementById('live-readout').innerHTML = `<span>🌈 Cầu vồng chính: Tia Đỏ hợp với tia Mặt Trời góc 42°, tia Tím góc 40°!</span>`;
+    }
+    document.getElementById('formula-content').innerHTML = `• Cầu vồng hình thành do ánh sáng Mặt Trời khúc xạ, phản xạ toàn phần và tán sắc qua giọt nước mưa.`;
+  } else if (id === 'K9-05') {
+    const Req = simState.circuitType === 'single' ? simState.R1 : (simState.circuitType === 'series' ? simState.R1 + simState.R2 : (simState.R1 * simState.R2) / (simState.R1 + simState.R2));
+    const I = simState.U / Req;
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.strokeRect(cx - 160, cy - 70, 320, 140);
+    ctx.fillStyle = '#ede9fe'; ctx.fillRect(cx - 60, cy - 90, 120, 40); ctx.strokeRect(cx - 60, cy - 90, 120, 40);
+    ctx.fillStyle = '#5b21b6'; ctx.fillText(`Rtđ = ${Req.toFixed(1)} Ω`, cx - 42, cy - 65);
+    document.getElementById('live-readout').innerHTML = `<span>U = <b>${simState.U} V</b> | Rtđ = <b>${Req.toFixed(2)} Ω</b> | I = <b class="text-violet-700">${I.toFixed(2)} A</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Định luật Ohm: I = U / Rtđ = ${I.toFixed(2)} A.`;
+  } else if (id === 'K9-06') {
+    const R = (220 * 220) / simState.ratedP, P = (simState.voltage * simState.voltage) / R;
+    ctx.fillStyle = `rgba(253,224,71,${Math.min(1, P / 150)})`; ctx.beginPath(); ctx.arc(cx, cy, 65, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.fillText(`P = ${P.toFixed(1)} W`, cx - 35, cy + 5);
+    document.getElementById('live-readout').innerHTML = `<span>U = <b>${simState.voltage} V</b> | Công suất P = <b>${P.toFixed(1)} W</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Công suất điện: P = U.I = U² / R = ${P.toFixed(1)} W.`;
+  } else if (id === 'K9-08') {
+    const clean = Math.min(100, simState.solarShare + simState.windShare + simState.hydroShare), fossil = 100 - clean;
+    ctx.fillStyle = '#10b981'; ctx.fillRect(cx - 150, cy - 30, clean * 3, 60);
+    ctx.fillStyle = '#64748b'; ctx.fillRect(cx - 150 + clean * 3, cy - 30, fossil * 3, 60);
+    ctx.fillStyle = '#fff'; ctx.fillText(`Năng lượng tái tạo: ${clean}%`, cx - 135, cy + 5);
+    document.getElementById('live-readout').innerHTML = `<span>Tái tạo: <b class="text-emerald-700">${clean}%</b> | Hóa thạch: <b>${fossil}%</b></span>`;
+    document.getElementById('formula-content').innerHTML = `• Tăng tỉ trọng năng lượng tái tạo giúp giảm phát thải khí CO2.`;
+  }
+}
+
+// VẼ DỤNG CỤ ĐO ẢO (THƯỚC THẲNG CM & THƯỚC ĐO GÓC 180°)
+function renderVirtualTools() {
+  if (VirtualTools.ruler.active) {
+    const r = VirtualTools.ruler;
+    ctx.save();
+    ctx.fillStyle = 'rgba(254, 243, 199, 0.94)';
+    ctx.strokeStyle = '#b45309';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(r.x, r.y, r.width, r.height, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#78350f';
+    ctx.font = 'bold 10px JetBrains Mono';
+    for (let cm = 0; cm <= 15; cm++) {
+      const tx = r.x + 10 + cm * 20;
+      ctx.beginPath(); ctx.moveTo(tx, r.y); ctx.lineTo(tx, r.y + (cm % 5 === 0 ? 16 : 10)); ctx.stroke();
+      if (cm % 5 === 0) ctx.fillText(cm + 'cm', tx - 8, r.y + 30);
+    }
+    ctx.restore();
+  }
+
+  if (VirtualTools.protractor.active) {
+    const p = VirtualTools.protractor;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.88)';
+    ctx.strokeStyle = '#0284c7';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, p.radius, Math.PI, 0, false); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0369a1';
+    ctx.font = 'bold 9px JetBrains Mono';
+    for (let deg = 0; deg <= 180; deg += 15) {
+      const rad = (deg * Math.PI) / 180;
+      ctx.beginPath();
+      ctx.moveTo(-Math.cos(rad) * (p.radius - 10), -Math.sin(rad) * (p.radius - 10));
+      ctx.lineTo(-Math.cos(rad) * p.radius, -Math.sin(rad) * p.radius);
+      ctx.stroke();
+      if (deg % 30 === 0) ctx.fillText(deg + '°', -Math.cos(rad) * (p.radius - 24) - 8, -Math.sin(rad) * (p.radius - 24) + 3);
+    }
+    ctx.restore();
+  }
+}
+
+function mainLoop(now) {
+  const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+  lastFrameTime = now;
+  animTime += dt;
+
+  if (VirtualTools.stopwatch.running) {
+    VirtualTools.stopwatch.elapsed += dt;
+    const tot = VirtualTools.stopwatch.elapsed;
+    document.getElementById('stopwatch-display').textContent =
+      `${String(Math.floor(tot / 60)).padStart(2, '0')}:${String(Math.floor(tot % 60)).padStart(2, '0')}.${String(Math.floor((tot % 1) * 100)).padStart(2, '0')}`;
+  }
+
+  const W = canvas.width / (window.devicePixelRatio || 1);
+  const H = canvas.height / (window.devicePixelRatio || 1);
+  ctx.clearRect(0, 0, W, H);
+
+  if (currentExp.id === 'K9-04') renderK904(W, H);
+  else if (currentExp.id === 'K7-05') renderK705(W, H);
+  else if (currentExp.id === 'K8-07') renderK807(W, H, dt);
+  else if (currentExp.id === 'K9-07') renderK907(W, H, dt);
+  else renderRemainingExperiments(currentExp.id, W, H, dt);
+
+  renderVirtualTools();
+  requestAnimationFrame(mainLoop);
+}
+
+// KÉO THẢ TRỰC TIẾP TRÊN CANVAS
+function getPointerPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: clientX - rect.left, y: clientY - rect.top };
+}
+
+function handlePointerDown(e) {
+  const { x, y } = getPointerPos(e);
+  const W = canvas.width / (window.devicePixelRatio || 1);
+
+  if (VirtualTools.ruler.active) {
+    const r = VirtualTools.ruler;
+    if (x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height) {
+      VirtualTools.ruler.dragging = true;
+      VirtualTools.ruler.offsetX = x - r.x;
+      VirtualTools.ruler.offsetY = y - r.y;
+      return;
+    }
+  }
+  if (VirtualTools.protractor.active) {
+    const p = VirtualTools.protractor;
+    if (Math.hypot(x - p.x, y - p.y) <= p.radius && y <= p.y + 10) {
+      VirtualTools.protractor.dragging = true;
+      VirtualTools.protractor.offsetX = x - p.x;
+      VirtualTools.protractor.offsetY = y - p.y;
+      return;
+    }
+  }
+
+  if (currentExp.id === 'K9-04') {
+    canvasDrag = { active: true, target: 'lensObj', centerX: W * 0.5 };
+  } else if (currentExp.id === 'K7-05') {
+    canvasDrag = { active: true, target: 'compass' };
+  } else if (currentExp.id === 'K9-07' && simState.acMode === 'magnet_move') {
+    simState.autoOscillate = false;
+    canvasDrag = { active: true, target: 'acMagnet' };
+  } else if (currentExp.id === 'K8-07' && simState.device === 'door') {
+    simState.doorAutoWalk = false;
+    canvasDrag = { active: true, target: 'doorPerson' };
+  }
+}
+
+function handlePointerMove(e) {
+  const { x, y } = getPointerPos(e);
+  if (VirtualTools.ruler.dragging) { VirtualTools.ruler.x = x - VirtualTools.ruler.offsetX; VirtualTools.ruler.y = y - VirtualTools.ruler.offsetY; return; }
+  if (VirtualTools.protractor.dragging) { VirtualTools.protractor.x = x - VirtualTools.protractor.offsetX; VirtualTools.protractor.y = y - VirtualTools.protractor.offsetY; return; }
+  if (!canvasDrag.active) return;
+
+  if (canvasDrag.target === 'lensObj') {
+    const newD = Math.max(30, Math.min(320, Math.round(canvasDrag.centerX - x)));
+    simState.d = newD;
+    const s = document.getElementById('ctrl-d'), v = document.getElementById('val-d');
+    if (s) s.value = newD; if (v) v.textContent = newD + ' cm';
+  } else if (canvasDrag.target === 'compass') {
+    simState.compassX = x; simState.compassY = y;
+  } else if (canvasDrag.target === 'acMagnet') {
+    const nx = Math.max(110, Math.min(370, Math.round(x)));
+    simState.magnetX = nx;
+    const s = document.getElementById('ctrl-magnetX'), v = document.getElementById('val-magnetX');
+    if (s) s.value = nx; if (v) v.textContent = nx + ' px';
+  } else if (canvasDrag.target === 'doorPerson') {
+    const px = Math.max(60, Math.min(620, Math.round(x)));
+    simState.doorPersonX = px;
+    const s = document.getElementById('ctrl-doorPersonX'), v = document.getElementById('val-doorPersonX');
+    if (s) s.value = px; if (v) v.textContent = px + ' cm';
+  }
+}
+
+function handlePointerUp() {
+  VirtualTools.ruler.dragging = false;
+  VirtualTools.protractor.dragging = false;
+  canvasDrag.active = false;
+}
+
+canvas.addEventListener('mousedown', handlePointerDown);
+window.addEventListener('mousemove', handlePointerMove);
+window.addEventListener('mouseup', handlePointerUp);
+canvas.addEventListener('touchstart', handlePointerDown, { passive: true });
+window.addEventListener('touchmove', handlePointerMove, { passive: true });
+window.addEventListener('touchend', handlePointerUp);
+
+// BẢNG GHI SỐ LIỆU & XUẤT CSV
+function renderDataTable() {
+  const tbody = document.getElementById('data-table-body');
+  if (dataRecords.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400">Nhấn "+ Ghi kết quả đo" để lưu số liệu thực hành vào bảng</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = dataRecords.map((r, idx) => `
+    <tr class="hover:bg-sky-50/50">
+      <td class="py-2 px-3 font-mono-tech font-bold text-slate-600">#${idx + 1}</td>
+      <td class="py-2 px-3 text-slate-800 font-medium">${r.input}</td>
+      <td class="py-2 px-3 font-mono-tech font-semibold text-sky-800">${r.output}</td>
+      <td class="py-2 px-3 text-slate-600">${r.note}</td>
+    </tr>
+  `).join('');
+}
+
+document.getElementById('btn-record-data').onclick = () => {
+  dataRecords.push({
+    input: `${currentExp.id} — ${currentExp.topic}`,
+    output: document.getElementById('live-readout').innerText,
+    note: document.getElementById('formula-content').innerText.split('\n')[0]
+  });
+  renderDataTable();
+  showToast('Đã ghi kết quả vào bảng số liệu!');
+};
+
+document.getElementById('btn-clear-data').onclick = () => { dataRecords = []; renderDataTable(); };
+
+document.getElementById('btn-export-csv').onclick = () => {
+  if (dataRecords.length === 0) { showToast('Bảng đang trống, hãy ghi ít nhất 1 kết quả đo!'); return; }
+  let csv = '\uFEFFLan do,Bai thi nghiem,Ket qua do,Nhan xet\n';
+  dataRecords.forEach((r, i) => { csv += `${i + 1},"${r.input}","${r.output.replace(/"/g, '""')}","${r.note.replace(/"/g, '""')}"\n`; });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  link.download = `So_Lieu_Thuc_Hanh_${currentExp.id}.csv`;
+  link.click();
+  showToast('Đã xuất tệp số liệu CSV!');
+};
+
+// THANH CÔNG CỤ & LỌC KHỐI / TÌM KIẾM
+document.getElementById('tool-ruler').onclick = (e) => {
+  VirtualTools.ruler.active = !VirtualTools.ruler.active;
+  e.currentTarget.classList.toggle('ring-2', VirtualTools.ruler.active);
+  e.currentTarget.classList.toggle('ring-amber-400', VirtualTools.ruler.active);
+};
+document.getElementById('tool-protractor').onclick = (e) => {
+  VirtualTools.protractor.active = !VirtualTools.protractor.active;
+  e.currentTarget.classList.toggle('ring-2', VirtualTools.protractor.active);
+  e.currentTarget.classList.toggle('ring-sky-400', VirtualTools.protractor.active);
+};
+document.getElementById('tool-stopwatch').onclick = () => {
+  VirtualTools.stopwatch.active = !VirtualTools.stopwatch.active;
+  document.getElementById('stopwatch-widget').classList.toggle('hidden', !VirtualTools.stopwatch.active);
+};
+document.getElementById('close-stopwatch').onclick = () => { VirtualTools.stopwatch.active = false; document.getElementById('stopwatch-widget').classList.add('hidden'); };
+document.getElementById('sw-start-stop').onclick = (e) => { VirtualTools.stopwatch.running = !VirtualTools.stopwatch.running; e.currentTarget.textContent = VirtualTools.stopwatch.running ? 'Tạm dừng' : 'Tiếp tục'; };
+document.getElementById('sw-reset').onclick = () => { VirtualTools.stopwatch.running = false; VirtualTools.stopwatch.elapsed = 0; document.getElementById('stopwatch-display').textContent = '00:00.00'; document.getElementById('sw-start-stop').textContent = 'Bắt đầu'; };
+document.getElementById('btn-reset-exp').onclick = () => { selectExperiment(currentExp.id); showToast('Đã đặt lại thông số thí nghiệm.'); };
+
+document.getElementById('btn-sound-toggle').onclick = () => {
+  SoundEngine.enabled = !SoundEngine.enabled;
+  document.getElementById('sound-icon').textContent = SoundEngine.enabled ? '🔊' : '🔇';
+};
+document.getElementById('btn-presentation').onclick = () => {
+  document.body.classList.toggle('presentation-mode');
+  const isPres = document.body.classList.contains('presentation-mode');
+  document.getElementById('presentation-label').textContent = isPres ? 'Thoát trình chiếu' : 'Trình chiếu';
+  setTimeout(resizeCanvas, 50);
+};
+document.getElementById('btn-download-html').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+  a.download = 'index.html';
+  a.click();
+  showToast('Đã tải tệp index.html sẵn sàng cho GitHub Pages!');
+};
+document.getElementById('btn-toggle-answer').onclick = () => document.getElementById('card-answer').classList.toggle('hidden');
+
+// Đồng bộ bộ lọc Khối trên Header & Sidebar
+function setGradeFilter(grade) {
+  document.querySelectorAll('.grade-tab').forEach(t => {
+    const isMatch = t.dataset.grade === grade;
+    t.classList.toggle('active', isMatch);
+    t.classList.toggle('bg-white', isMatch);
+    t.classList.toggle('shadow-2xs', isMatch);
+  });
+  const q = document.getElementById('sidebar-search-input').value || document.getElementById('header-search-input').value;
+  renderSidebar(grade, q);
+}
+document.querySelectorAll('.grade-tab').forEach(tab => { tab.onclick = () => setGradeFilter(tab.dataset.grade); });
+
+// Đồng bộ ô tìm kiếm trên Header & Sidebar
+function syncSearch(val) {
+  document.getElementById('header-search-input').value = val;
+  document.getElementById('sidebar-search-input').value = val;
+  const activeTab = document.querySelector('#header-grade-tabs .grade-tab.active');
+  renderSidebar(activeTab ? activeTab.dataset.grade : 'all', val);
+}
+document.getElementById('header-search-input').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('sidebar-search-input').addEventListener('input', e => syncSearch(e.target.value));
+
+document.getElementById('mobile-menu-btn').onclick = () => { document.getElementById('sidebar-panel').classList.remove('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.remove('hidden'); };
+document.getElementById('close-sidebar-btn').onclick = () => { document.getElementById('sidebar-panel').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); };
+document.getElementById('sidebar-backdrop').onclick = () => { document.getElementById('sidebar-panel').classList.add('-translate-x-full'); document.getElementById('sidebar-backdrop').classList.add('hidden'); };
+
+window.onload = function() {
+  resizeCanvas();
+  selectExperiment('K9-04');
+  requestAnimationFrame(mainLoop);
+};
+</script>
+</body>
+</html>
